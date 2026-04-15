@@ -1,36 +1,94 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Apricot Rehab Platform (MVP)
 
-## Getting Started
+Apricot is a role-based rehab-care platform built with Next.js fullstack (frontend + backend in one app).
 
-First, run the development server:
+It supports:
+- Nurse/Admin workflows for logging vitals and care activities.
+- Admin milestone management.
+- Patient/Relative portal access to their own data only.
+- Real-time timeline refresh via Server-Sent Events.
+- Immutable-style audit records for write actions.
+
+## Tech Stack
+
+- Next.js App Router (`app/`)
+- React + TypeScript
+- Prisma ORM
+- SQLite (free, local-first DB for this scenario)
+- Zod for request validation
+
+SQLite is used here as the best free, zero-infra choice for fast development and demos. You can later swap to Postgres by changing `prisma/schema.prisma` datasource.
+
+## Data Model Summary
+
+- `User` (`ADMIN` | `NURSE` | `PATIENT`)
+- `Patient`
+- `PatientAssignment` (nurse-to-patient scope)
+- `VitalEntry` (includes core vitals + feed intake + notes)
+- `CareActivity` (shareable flag)
+- `RecoveryMilestone` (shareable flag)
+- `AuditLog`
+
+## API Routes
+
+- `GET /api/users`
+- `GET /api/patients?userId=...`
+- `GET /api/patients/:patientId/timeline?userId=...`
+- `POST /api/patients/:patientId/vitals`
+- `POST /api/patients/:patientId/care-activities`
+- `POST /api/patients/:patientId/milestones`
+- `GET /api/stream` (SSE)
+
+## Local Setup
+
+1. Install dependencies
+
+```bash
+npm install
+```
+
+2. Create env file
+
+```bash
+cp .env.example .env
+```
+
+3. Generate Prisma client + push schema + seed
+
+```bash
+npm run db:generate
+npm run db:push
+npm run db:seed
+```
+
+4. Start the app
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Demo Users (from seed)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `admin@apricot.local` (ADMIN)
+- `nurse.a@apricot.local` (NURSE)
+- `nurse.b@apricot.local` (NURSE)
+- `rahul.family@apricot.local` (PATIENT/RELATIVE)
+- `anita.family@apricot.local` (PATIENT/RELATIVE)
 
-## Learn More
+The UI includes an "Active User" selector for switching roles in local demo mode.
 
-To learn more about Next.js, take a look at the following resources:
+## Validation & Build
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm run lint
+npm run build
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Notes
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Patient/Relative notifications are intentionally out of scope.
+- Updates are visible when users log in / view the dashboard.
+- Realtime is implemented for active sessions via SSE.
+# Apricot
