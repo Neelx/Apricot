@@ -1,0 +1,27 @@
+--- app/admin/patients/[patientId]/page.tsx
++++ app/admin/patients/[patientId]/page.tsx
+@@ -58,6 +58,23 @@
+             <p className="text-sm text-slate-500 italic">No lab reports found.</p>
+           )}
+         </div>
++        <div className="mt-8">
++          <h3 className="text-lg font-semibold mb-4 text-slate-800 border-b pb-2">Care Activities</h3>
++          {patient.careActivities && patient.careActivities.length > 0 ? (
++            <div className="space-y-4">
++              {patient.careActivities.map((activity) => (
++                <div key={activity.id} className="p-4 bg-teal-50 rounded-lg border border-teal-200">
++                  <div className="flex justify-between mb-2">
++                    <span className="font-semibold text-teal-800">{activity.activity}</span>
++                    <span className="text-xs text-slate-500">{new Date(activity.observedAt).toLocaleString()}</span>
++                  </div>
++                  <p className="text-sm text-teal-900 whitespace-pre-wrap">{activity.details}</p>
++                </div>
++              ))}
++            </div>
++          ) : (
++            <p className="text-sm text-slate-500 italic">No care activities logged.</p>
++          )}
++        </div>
+       </div>
+     </div>
+   );

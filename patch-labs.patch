@@ -1,0 +1,57 @@
+--- app/nurse/labs/page.tsx
++++ app/nurse/labs/page.tsx
+@@ -1,15 +1,17 @@
+ import { getSession } from "@/lib/session"
+ import { redirect } from "next/navigation"
++import { db } from "@/lib/db"
++import { format } from "date-fns"
++import Link from "next/link"
+ 
+ export default async function LabsPage() {
+   const session = await getSession();
+   if (!session || session.role !== 'NURSE') redirect('/');
+ 
+-  const labs = [
+-    { id: "L-2023-A", patient: "John Carter", test: "Complete Blood Count", date: "Oct 24, 2023", status: "Results Available" },
+-    { id: "L-2023-B", patient: "Emily Clark", test: "Comprehensive Metabolic Panel", date: "Oct 24, 2023", status: "Pending" },
+-    { id: "L-2023-C", patient: "Robert House", test: "Lipid Panel", date: "Oct 23, 2023", status: "Results Available" },
+-  ];
++  const labs = await db.labReport.findMany({
++    include: { patient: true },
++    orderBy: { observedAt: "desc" },
++    take: 50
++  });
+ 
+   return (
+     <div className="p-4 sm:p-6 pb-24 md:pb-6 space-y-6">
+@@ -25,18 +27,24 @@
+           {labs.map((lab) => (
+             <li key={lab.id} className="p-4 sm:p-6 hover:bg-slate-50 transition">
+               <div className="flex justify-between items-start sm:items-center flex-col sm:flex-row gap-4">
+                 <div>
+-                  <h3 className="font-semibold text-slate-800">{lab.patient}</h3>
+-                  <p className="text-sm text-slate-500 mt-1">{lab.test} • <span className="text-slate-400">{lab.date}</span></p>
++                  <h3 className="font-semibold text-slate-800">{lab.patient.fullName}</h3>
++                  <p className="text-sm text-slate-500 mt-1">{lab.reportType} • <span className="text-slate-400">{format(new Date(lab.observedAt), "MMM dd, yyyy")}</span></p>
++                  <p className="text-sm text-slate-600 mt-2 whitespace-pre-wrap">{lab.details}</p>
+                 </div>
+                 <div className="flex items-center gap-4">
+-                  <span className={`px-3 py-1 rounded-full text-xs font-medium ${lab.status === 'Results Available' ? 'bg-teal-100 text-teal-800' : 'bg-slate-100 text-slate-600'}`}>
+-                    {lab.status}
++                  <span className="px-3 py-1 rounded-full text-xs font-medium bg-teal-100 text-teal-800">
++                    Results Available
+                   </span>
+-                  {lab.status === 'Results Available' && (
+-                    <button className="text-teal-600 font-medium text-sm hover:underline">View</button>
+-                  )}
++                  <Link href={`/nurse/patients/${lab.patientId}`} className="text-teal-600 font-medium text-sm hover:underline">View Patient</Link>
+                 </div>
+               </div>
+             </li>
+           ))}
++          
++          {labs.length === 0 && (
++            <li className="p-6 text-center text-slate-500 italic">No lab reports found.</li>
++          )}
+         </ul>
+       </div>

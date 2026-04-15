@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>RehabCare - Nurse Station Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1d5190",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#121820",
+                        "status-stable": "#10b981",
+                        "status-attention": "#f59e0b",
+                        "status-critical": "#ef4444",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display h-screen flex flex-col overflow-hidden">
+<header class="flex h-14 items-center justify-between border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-6 shrink-0">
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-3xl">medical_services</span>
+<h2 class="text-slate-900 dark:text-white text-xl font-bold tracking-tight">RehabCare</h2>
+</div>
+<div class="h-8 w-[1px] bg-slate-200 dark:bg-slate-800"></div>
+<div class="flex items-center gap-1">
+<span class="text-xs font-semibold uppercase text-slate-500 tracking-wider">Current Ward:</span>
+<button class="flex items-center gap-1 px-3 py-1 rounded bg-slate-100 dark:bg-slate-800 text-sm font-medium hover:bg-slate-200 transition-colors">
+                    Ward A - Neurological
+                    <span class="material-symbols-outlined text-lg">expand_more</span>
+</button>
+</div>
+</div>
+<div class="flex flex-1 justify-center max-w-xl px-10">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xl">search</span>
+<input class="w-full h-9 pl-10 pr-4 rounded-lg border-none bg-slate-100 dark:bg-slate-800 text-sm focus:ring-2 focus:ring-primary/50" placeholder="Search patients by name, bed, or ID..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="relative p-2 text-slate-500 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-status-critical rounded-full border-2 border-white dark:border-slate-900"></span>
+</button>
+<div class="h-8 w-[1px] bg-slate-200 dark:bg-slate-800"></div>
+<div class="flex items-center gap-3">
+<div class="text-right hidden sm:block">
+<p class="text-sm font-semibold leading-none">Nurse Sarah Jenkins</p>
+<p class="text-[11px] text-slate-500 mt-1 uppercase font-bold tracking-tighter leading-none">Registered Nurse (RN)</p>
+</div>
+<div class="h-9 w-9 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Professional portrait of a female nurse" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2JnWTo57u67AIXWjqbcU6YzjB8B0udjZ1Vv7c-xRPFfk4Bwuxq1zkV49ptEKb08H1BRRPDmyW11G1FJxoJw9lY8F1XgFkKNjYyaG5YnfQ36EJ_l1_K3SDEujfhlpfiCR4q21K1TA6xRNPTA4CB654gU6TdzuNMRqhDRKqE2nCmMuzuQCrW9RmmFjip6DZt_zE3P-ZPg3kQUFqQ0jLO_Oqjku2mS-_6Fkr7FXSZytpSjxux8YRlAArwDBzjktqukAmFdKDEL4sR_U"/>
+</div>
+</div>
+</div>
+</header>
+<div class="flex flex-1 overflow-hidden">
+<aside class="w-64 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-col shrink-0">
+<nav class="flex-1 p-4 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary text-white font-medium" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span>Patients</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium transition-colors" href="#">
+<span class="material-symbols-outlined">calendar_month</span>
+<span>Ward Schedule</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium transition-colors" href="#">
+<span class="material-symbols-outlined">medical_information</span>
+<span>Staff Roster</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium transition-colors" href="#">
+<span class="material-symbols-outlined">bar_chart_4_bars</span>
+<span>Reports &amp; Analytics</span>
+</a>
+<div class="pt-4 pb-2">
+<p class="px-3 text-[10px] font-bold text-slate-400 uppercase tracking-widest">Systems</p>
+</div>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium transition-colors" href="#">
+<span class="material-symbols-outlined">medication</span>
+<span>Pharmacy Orders</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium transition-colors" href="#">
+<span class="material-symbols-outlined">biotech</span>
+<span>Lab Results</span>
+</a>
+</nav>
+<div class="p-4 border-t border-slate-200 dark:border-slate-800">
+<div class="bg-slate-100 dark:bg-slate-800 rounded-lg p-3">
+<p class="text-xs font-bold text-slate-500 uppercase mb-2">Shift Progress</p>
+<div class="w-full bg-slate-200 dark:bg-slate-700 h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[65%]"></div>
+</div>
+<p class="text-[10px] text-slate-500 mt-2 text-right">4.5h remaining</p>
+</div>
+</div>
+</aside>
+<main class="flex-1 overflow-y-auto bg-background-light dark:bg-background-dark p-6">
+<div class="flex items-center justify-between mb-6">
+<div>
+<h1 class="text-2xl font-bold text-slate-900 dark:text-white">Patient Census</h1>
+<p class="text-slate-500 text-sm">Ward A - 24 Patients Currently Admitted</p>
+</div>
+<div class="flex gap-2">
+<button class="flex items-center gap-2 px-4 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-sm font-medium hover:bg-slate-50 transition-colors shadow-sm">
+<span class="material-symbols-outlined text-lg">filter_list</span>
+                        Filter
+                    </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-lg text-sm font-medium hover:bg-primary/90 transition-colors shadow-sm shadow-primary/20">
+<span class="material-symbols-outlined text-lg">person_add</span>
+                        New Admission
+                    </button>
+</div>
+</div>
+<div class="flex gap-4 mb-6 pb-2 border-b border-slate-200 dark:border-slate-800">
+<button class="pb-2 px-1 border-b-2 border-primary text-primary font-semibold text-sm">All Patients (24)</button>
+<button class="pb-2 px-1 border-b-2 border-transparent text-slate-500 hover:text-slate-700 font-medium text-sm transition-colors">High Acuity (3)</button>
+<button class="pb-2 px-1 border-b-2 border-transparent text-slate-500 hover:text-slate-700 font-medium text-sm transition-colors">Pending Discharge (5)</button>
+<button class="pb-2 px-1 border-b-2 border-transparent text-slate-500 hover:text-slate-700 font-medium text-sm transition-colors">New Admissions (2)</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-4">
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow group overflow-hidden">
+<div class="p-4">
+<div class="flex items-start gap-4">
+<div class="relative">
+<img class="w-16 h-16 rounded-lg object-cover ring-2 ring-slate-100 dark:ring-slate-800" data-alt="Elderly male patient portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuACuYWioZGIoqJAf22_NZCj9sGOjNIcmjPsFI0hi_lsWFa1MvGst4A0y-xw5TZXpEcrHTvDjvO_UCbY-jy8bK4Zun-6t7PtUnPD55THhSxU1h-WXM2QyUy5WhhrJn1mii9gx4tzKQkrUikYxq7lmlphBABsfJMqo07NNqSap9JeRSYN9YY1eJWnhSxnxJs-A56Sw3EEEwG4vgrSBb8apMJ4x6pzqq_ffcK74iL-zSMXbVa0V7OXHOb5NFWJFUMLOOcJX5RNZxe4LiE"/>
+<div class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-status-stable border-2 border-white dark:border-slate-900" title="Condition: Stable"></div>
+</div>
+<div class="flex-1">
+<div class="flex items-center justify-between">
+<h3 class="font-bold text-slate-900 dark:text-white group-hover:text-primary transition-colors leading-tight">John Doe</h3>
+<span class="px-2 py-0.5 bg-slate-100 dark:bg-slate-800 rounded text-[10px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-tighter">Bed B-12</span>
+</div>
+<p class="text-sm text-slate-500 font-medium mt-0.5">65 Years • Male</p>
+<div class="mt-2 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-slate-400 text-sm">medical_services</span>
+<p class="text-[13px] font-medium text-slate-700 dark:text-slate-300 truncate">Post-Stroke Rehab</p>
+</div>
+</div>
+</div>
+</div>
+<div class="px-4 py-3 bg-slate-50 dark:bg-slate-800/50 flex items-center justify-between border-t border-slate-100 dark:border-slate-800">
+<div class="flex items-center gap-1.5">
+<div class="w-2 h-2 rounded-full bg-status-stable"></div>
+<span class="text-xs font-bold text-status-stable uppercase">Stable</span>
+</div>
+<button class="text-[11px] font-bold text-primary hover:underline uppercase tracking-tight">View Charts</button>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow group overflow-hidden">
+<div class="p-4">
+<div class="flex items-start gap-4">
+<div class="relative">
+<img class="w-16 h-16 rounded-lg object-cover ring-2 ring-slate-100 dark:ring-slate-800" data-alt="Elderly female patient portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6jmA1pTTeKY3OUOUwgWblNHwJD3hSlcJmzbE4QvwQh5UXKBKqI9eO0a60jvJRXGcYlAhctaQ9QT7N_OGepw0UvhAHBtzmZnB7FG_W7sZLQEudWg7P6ttF60B-3QbUwqn2HgNnD1jWTS_8kYw-L85o32_t1gjXUUzM16fSTMVdHCzjmhZG2ojF-BMFKfiRNq0IFMqjei7hnIP_4QfcpRkVADKaA3ldZWA_DTsHp7lf6w8wPrBXgeRno0e86n72Gf9Na7bKP_R60ys"/>
+<div class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-status-critical border-2 border-white dark:border-slate-900" title="Condition: Critical"></div>
+</div>
+<div class="flex-1">
+<div class="flex items-center justify-between">
+<h3 class="font-bold text-slate-900 dark:text-white group-hover:text-primary transition-colors leading-tight">Jane Smith</h3>
+<span class="px-2 py-0.5 bg-slate-100 dark:bg-slate-800 rounded text-[10px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-tighter">Bed B-05</span>
+</div>
+<p class="text-sm text-slate-500 font-medium mt-0.5">72 Years • Female</p>
+<div class="mt-2 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-slate-400 text-sm">medical_services</span>
+<p class="text-[13px] font-medium text-slate-700 dark:text-slate-300 truncate">Hip Replacement</p>
+</div>
+</div>
+</div>
+</div>
+<div class="px-4 py-3 bg-red-50 dark:bg-status-critical/10 flex items-center justify-between border-t border-red-100 dark:border-red-900/30">
+<div class="flex items-center gap-1.5">
+<div class="w-2 h-2 rounded-full bg-status-critical animate-pulse"></div>
+<span class="text-xs font-bold text-status-critical uppercase">Critical</span>
+</div>
+<button class="text-[11px] font-bold text-status-critical hover:underline uppercase tracking-tight">Vitals Alert</button>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow group overflow-hidden">
+<div class="p-4">
+<div class="flex items-start gap-4">
+<div class="relative">
+<img class="w-16 h-16 rounded-lg object-cover ring-2 ring-slate-100 dark:ring-slate-800" data-alt="Middle-aged male patient portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsiAYu-eYf9K0lfDQXJjC0A9cfNUT1vjZflgbHvZWontRDxxwDdeTFissb-qosYmMV6LZmW9zkvE5MQIJ--c3yxD4hnNPAkln6tlbkya2-uIrtp3MGwjqmNM7w22x80rHz9Tvr0JwXm08DSgRMKGe0K_vwn_JdxBwpUHYDxgu5B1mRF_wJuPuNTuuHZ1Btho_EYXdX7D6P4rxibfsImqljnsVK5htDKDjHJSqVckXf79msAW3OAOzxHeMXLF-8zx_4DU95Wd4LB4A"/>
+<div class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-status-attention border-2 border-white dark:border-slate-900" title="Condition: Needs Attention"></div>
+</div>
+<div class="flex-1">
+<div class="flex items-center justify-between">
+<h3 class="font-bold text-slate-900 dark:text-white group-hover:text-primary transition-colors leading-tight">Robert Brown</h3>
+<span class="px-2 py-0.5 bg-slate-100 dark:bg-slate-800 rounded text-[10px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-tighter">Bed A-02</span>
+</div>
+<p class="text-sm text-slate-500 font-medium mt-0.5">58 Years • Male</p>
+<div class="mt-2 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-slate-400 text-sm">medical_services</span>
+<p class="text-[13px] font-medium text-slate-700 dark:text-slate-300 truncate">Cardiac Rehab</p>
+</div>
+</div>
+</div>
+</div>
+<div class="px-4 py-3 bg-amber-50 dark:bg-status-attention/10 flex items-center justify-between border-t border-amber-100 dark:border-amber-900/30">
+<div class="flex items-center gap-1.5">
+<div class="w-2 h-2 rounded-full bg-status-attention"></div>
+<span class="text-xs font-bold text-status-attention uppercase">Needs Attention</span>
+</div>
+<button class="text-[11px] font-bold text-amber-700 dark:text-status-attention hover:underline uppercase tracking-tight">Next Dose: 14:00</button>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow group overflow-hidden">
+<div class="p-4">
+<div class="flex items-start gap-4">
+<div class="relative">
+<img class="w-16 h-16 rounded-lg object-cover ring-2 ring-slate-100 dark:ring-slate-800" data-alt="Senior female patient portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKkXfxyn1CDhmOhUKE-IgurB5e-Wqfoq0XYyA1nC58iYLsz6O9YiXK3nJNnhRe_5bQtloiscIg77zyAXZo46P1ie0UhK3ofArQsBQ_y6b6liK3vedGfiOGbMjKn-mtIpRXGFSBSy9RXrmwivN-gKwhrO8QtNzBL30scjkEAhnDJx0jSddddZ7e1ZBVTGUyFalFqPANnLVWX3hIw2CCByUwv8OphzOR7uJ6xKDCIVf0G46rQJ7-p6nWHQsieoE7KQE59lq0VaEsRIg"/>
+<div class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-status-stable border-2 border-white dark:border-slate-900" title="Condition: Stable"></div>
+</div>
+<div class="flex-1">
+<div class="flex items-center justify-between">
+<h3 class="font-bold text-slate-900 dark:text-white group-hover:text-primary transition-colors leading-tight">Emily Davis</h3>
+<span class="px-2 py-0.5 bg-slate-100 dark:bg-slate-800 rounded text-[10px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-tighter">Bed B-18</span>
+</div>
+<p class="text-sm text-slate-500 font-medium mt-0.5">80 Years • Female</p>
+<div class="mt-2 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-slate-400 text-sm">medical_services</span>
+<p class="text-[13px] font-medium text-slate-700 dark:text-slate-300 truncate">Spinal Injury</p>
+</div>
+</div>
+</div>
+</div>
+<div class="px-4 py-3 bg-slate-50 dark:bg-slate-800/50 flex items-center justify-between border-t border-slate-100 dark:border-slate-800">
+<div class="flex items-center gap-1.5">
+<div class="w-2 h-2 rounded-full bg-status-stable"></div>
+<span class="text-xs font-bold text-status-stable uppercase">Stable</span>
+</div>
+<button class="text-[11px] font-bold text-primary hover:underline uppercase tracking-tight">View Charts</button>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow group overflow-hidden">
+<div class="p-4">
+<div class="flex items-start gap-4">
+<div class="relative">
+<img class="w-16 h-16 rounded-lg object-cover ring-2 ring-slate-100 dark:ring-slate-800" data-alt="Senior male patient portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAREM5tImkooTSj-OlhZCdIjHz_dv-HzXQnOlLX20LC_j536u02BPk3xf2pBcxQX9_cCm04fy64xSDEOE5DB1P7FS4mYo6wB5PQe18sA2rvHTTJZMbISjw3vY8A0talN_-pOJkasTaLPuiRzxagAG2T-uszfDzv4mU3YYbKgwYXA9mdmSKS53DuD4OWvaIQrBmukVFzRow-Tp92bXnBLnkO4svTvZTDzcf0ObXvG9V6DUBg0rpczT6wXzF_khGKliUudHwsJJFfiP8"/>
+<div class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-status-attention border-2 border-white dark:border-slate-900" title="Condition: Needs Attention"></div>
+</div>
+<div class="flex-1">
+<div class="flex items-center justify-between">
+<h3 class="font-bold text-slate-900 dark:text-white group-hover:text-primary transition-colors leading-tight">Michael Wilson</h3>
+<span class="px-2 py-0.5 bg-slate-100 dark:bg-slate-800 rounded text-[10px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-tighter">Bed A-10</span>
+</div>
+<p class="text-sm text-slate-500 font-medium mt-0.5">61 Years • Male</p>
+<div class="mt-2 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-slate-400 text-sm">medical_services</span>
+<p class="text-[13px] font-medium text-slate-700 dark:text-slate-300 truncate">Brain Injury Rehab</p>
+</div>
+</div>
+</div>
+</div>
+<div class="px-4 py-3 bg-amber-50 dark:bg-status-attention/10 flex items-center justify-between border-t border-amber-100 dark:border-amber-900/30">
+<div class="flex items-center gap-1.5">
+<div class="w-2 h-2 rounded-full bg-status-attention"></div>
+<span class="text-xs font-bold text-status-attention uppercase">Needs Attention</span>
+</div>
+<button class="text-[11px] font-bold text-amber-700 dark:text-status-attention hover:underline uppercase tracking-tight">Round Due</button>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow group overflow-hidden">
+<div class="p-4">
+<div class="flex items-start gap-4">
+<div class="relative">
+<img class="w-16 h-16 rounded-lg object-cover ring-2 ring-slate-100 dark:ring-slate-800" data-alt="Senior female patient portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDpnQ9wzo75gXEJbg63zhB6JPMx89S3nQkTl4V3qQt_Ly4KPWc_zEX7VoLZiHYMakjqWjKgQPo-rPpJnbvQhEpT_Up1zz_GI5g2shHQOYZEd8sYzn0obn_m_L7bJrKoffPiwNvsrJgaTMQOm3tHMFNmgs27KhMoWtfXEL5vlB9_ZeS8vT8E6D9rjmYsjaM1UgcOB1AoUjg4hPFhYlOHrFautVctPyF6ye0t2q013ChYfdnlSFbt6EE36_oz8cRDJZRFgY1mPYx6ZfQ"/>
+<div class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-status-stable border-2 border-white dark:border-slate-900" title="Condition: Stable"></div>
+</div>
+<div class="flex-1">
+<div class="flex items-center justify-between">
+<h3 class="font-bold text-slate-900 dark:text-white group-hover:text-primary transition-colors leading-tight">Sarah Miller</h3>
+<span class="px-2 py-0.5 bg-slate-100 dark:bg-slate-800 rounded text-[10px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-tighter">Bed B-22</span>
+</div>
+<p class="text-sm text-slate-500 font-medium mt-0.5">69 Years • Female</p>
+<div class="mt-2 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-slate-400 text-sm">medical_services</span>
+<p class="text-[13px] font-medium text-slate-700 dark:text-slate-300 truncate">Pulmonary Rehab</p>
+</div>
+</div>
+</div>
+</div>
+<div class="px-4 py-3 bg-slate-50 dark:bg-slate-800/50 flex items-center justify-between border-t border-slate-100 dark:border-slate-800">
+<div class="flex items-center gap-1.5">
+<div class="w-2 h-2 rounded-full bg-status-stable"></div>
+<span class="text-xs font-bold text-status-stable uppercase">Stable</span>
+</div>
+<button class="text-[11px] font-bold text-primary hover:underline uppercase tracking-tight">View Charts</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+<footer class="h-8 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between px-4 text-[10px] font-medium text-slate-500 uppercase tracking-tight shrink-0">
+<div class="flex gap-4">
+<span>Terminal ID: NS-04-A</span>
+<span>Last Sync: 10:45:12 AM</span>
+</div>
+<div class="flex gap-4">
+<span class="flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-green-500"></span>
+                System Healthy
+            </span>
+<span>RehabCare v2.4.0</span>
+</div>
+</footer>
+</body></html>

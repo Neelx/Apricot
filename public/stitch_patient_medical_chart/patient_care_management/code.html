@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Patient Care Management | Ethereal Clinic</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline-variant": "#c1c6d4",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-container": "#91f78e",
+                        "on-tertiary-container": "#fffdff",
+                        "surface-bright": "#f6fafe",
+                        "primary-fixed": "#d4e3ff",
+                        "surface-container-low": "#f0f4f8",
+                        "on-secondary-container": "#00731e",
+                        "primary": "#005dac",
+                        "error-container": "#ffdad6",
+                        "inverse-primary": "#a5c8ff",
+                        "secondary-fixed": "#94f990",
+                        "tertiary-container": "#dd3228",
+                        "outline": "#717783",
+                        "tertiary": "#b91412",
+                        "inverse-surface": "#2c3134",
+                        "surface-tint": "#005faf",
+                        "primary-fixed-dim": "#a5c8ff",
+                        "error": "#ba1a1a",
+                        "surface": "#f6fafe",
+                        "on-surface-variant": "#414752",
+                        "on-secondary-fixed-variant": "#005313",
+                        "on-background": "#171c1f",
+                        "tertiary-fixed-dim": "#ffb4a9",
+                        "secondary-fixed-dim": "#78dc77",
+                        "on-error": "#ffffff",
+                        "surface-variant": "#dfe3e7",
+                        "on-secondary": "#ffffff",
+                        "on-primary-container": "#fffdff",
+                        "surface-container": "#eaeef2",
+                        "on-surface": "#171c1f",
+                        "on-tertiary-fixed": "#410001",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed": "#ffdad5",
+                        "on-primary-fixed": "#001c3a",
+                        "surface-container-highest": "#dfe3e7",
+                        "on-primary-fixed-variant": "#004786",
+                        "on-primary": "#ffffff",
+                        "secondary": "#006e1c",
+                        "primary-container": "#1976d2",
+                        "on-secondary-fixed": "#002204",
+                        "surface-container-high": "#e4e9ed",
+                        "on-error-container": "#93000a",
+                        "inverse-on-surface": "#edf1f5",
+                        "background": "#f6fafe",
+                        "surface-dim": "#d6dade",
+                        "on-tertiary-fixed-variant": "#930005"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Public Sans"],
+                        "body": ["Public Sans"],
+                        "label": ["Public Sans"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Public Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-header {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #c1c6d4; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface flex min-h-screen">
+<!-- SideNavBar Shell -->
+<aside class="h-screen w-72 flex flex-col border-r border-outline-variant/20 bg-surface-container-low sticky top-0">
+<div class="p-6 flex items-center space-x-3">
+<div class="w-10 h-10 bg-primary-container rounded-xl flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">healing</span>
+</div>
+<div>
+<h1 class="text-lg font-black text-primary leading-tight">Ethereal</h1>
+<p class="text-xs font-medium text-on-surface-variant">Superadmin</p>
+</div>
+</div>
+<nav class="flex flex-col p-6 space-y-2 flex-grow">
+<a class="flex items-center space-x-3 p-3 text-on-surface-variant hover:pl-2 transition-all duration-300 rounded-xl hover:bg-white/40" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-medium text-sm">Dashboard</span>
+</a>
+<!-- Active Tab: Patient Care -->
+<a class="flex items-center space-x-3 p-3 bg-surface-container-lowest text-primary font-semibold rounded-xl shadow-sm hover:pl-2 transition-all duration-300" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">healing</span>
+<span class="font-medium text-sm">Patient Care</span>
+</a>
+<a class="flex items-center space-x-3 p-3 text-on-surface-variant hover:pl-2 transition-all duration-300 rounded-xl hover:bg-white/40" href="#">
+<span class="material-symbols-outlined">badge</span>
+<span class="font-medium text-sm">Staff Directory</span>
+</a>
+<a class="flex items-center space-x-3 p-3 text-on-surface-variant hover:pl-2 transition-all duration-300 rounded-xl hover:bg-white/40" href="#">
+<span class="material-symbols-outlined">meeting_room</span>
+<span class="font-medium text-sm">Ward Management</span>
+</a>
+<a class="flex items-center space-x-3 p-3 text-on-surface-variant hover:pl-2 transition-all duration-300 rounded-xl hover:bg-white/40" href="#">
+<span class="material-symbols-outlined">history_edu</span>
+<span class="font-medium text-sm">Audit Logs</span>
+</a>
+<a class="flex items-center space-x-3 p-3 text-on-surface-variant hover:pl-2 transition-all duration-300 rounded-xl hover:bg-white/40" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-medium text-sm">Settings</span>
+</a>
+</nav>
+<div class="p-6 border-t border-outline-variant/10">
+<div class="flex items-center space-x-3 bg-white/50 p-3 rounded-xl">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="Close-up portrait of a professional senior doctor in a clinical setting with soft natural light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUS-V-BLOg_L1cAO6yNKdjRtqMNrSnWLea5duAPvFsHvgqrlaYl1iP_ZFQ0eObmuNtrho8o7iFzH4z52botSguTXx-hJvJY7Vn2Gj4xEqjyWHwF0i49wZuIdmOjGibA7vC2oy-SgA9-YdwHnUTe35sNGWCquE2jf7pFjiyABS2yvPOPGTCsg7pNTBPhIGOzKj-Afp_fjJkKzJ11FV3dHik7v8xpvayESKW2j2N7TZBQ8NM5wz_DuedXSkiAoD5ZtX68RAU0ZZEEKE"/>
+<div class="overflow-hidden">
+<p class="text-xs font-bold truncate">Dr. Julian Vance</p>
+<p class="text-[10px] text-on-surface-variant">System Administrator</p>
+</div>
+</div>
+</div>
+</aside>
+<main class="flex-grow flex flex-col">
+<!-- TopNavBar Shell -->
+<header class="glass-header sticky top-0 z-50 h-16 w-full flex justify-between items-center px-8 shadow-sm shadow-primary/5">
+<div class="flex items-center space-x-8">
+<h2 class="font-headline text-xl font-bold tracking-tighter text-primary">Patient Care</h2>
+<div class="relative w-96">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-full py-2 pl-10 pr-4 text-sm focus:ring-2 focus:ring-primary/20 placeholder:text-on-surface-variant/50" placeholder="Search patient ID, name, or ward..." type="text"/>
+</div>
+</div>
+<div class="flex items-center space-x-4">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low rounded-full transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-tertiary rounded-full border-2 border-white"></span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low rounded-full transition-colors">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low rounded-full transition-colors">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</header>
+<div class="p-8 space-y-8 max-w-7xl mx-auto w-full">
+<!-- Analytics Bento Grid -->
+<section class="grid grid-cols-1 md:grid-cols-4 gap-6">
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border-l-4 border-primary">
+<p class="text-xs font-medium text-on-surface-variant mb-1">Total Admissions</p>
+<div class="flex items-end justify-between">
+<h3 class="text-3xl font-bold text-on-surface">1,284</h3>
+<span class="text-secondary text-xs font-bold flex items-center">
+<span class="material-symbols-outlined text-sm">trending_up</span> 12%
+                        </span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border-l-4 border-tertiary">
+<p class="text-xs font-medium text-on-surface-variant mb-1">Critical Status</p>
+<div class="flex items-end justify-between">
+<h3 class="text-3xl font-bold text-on-surface">18</h3>
+<span class="text-tertiary text-xs font-bold flex items-center">
+<span class="material-symbols-outlined text-sm">warning</span> Action Req.
+                        </span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border-l-4 border-secondary">
+<p class="text-xs font-medium text-on-surface-variant mb-1">Stable Patients</p>
+<div class="flex items-end justify-between">
+<h3 class="text-3xl font-bold text-on-surface">942</h3>
+<span class="text-secondary text-xs font-bold">73% of total</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border-l-4 border-outline-variant">
+<p class="text-xs font-medium text-on-surface-variant mb-1">Avg. Risk Score</p>
+<div class="flex items-end justify-between">
+<h3 class="text-3xl font-bold text-on-surface">3.4</h3>
+<span class="text-on-surface-variant text-xs">Target: &lt; 4.0</span>
+</div>
+</div>
+</section>
+<!-- Filters Bar -->
+<section class="bg-surface-container-low p-4 rounded-xl flex flex-wrap items-center gap-4">
+<div class="flex items-center space-x-2 bg-surface-container-lowest px-3 py-2 rounded-lg border border-outline-variant/20">
+<span class="text-xs font-bold text-on-surface-variant">Ward:</span>
+<select class="border-none bg-transparent text-xs font-medium focus:ring-0 py-0 cursor-pointer">
+<option>All Wards</option>
+<option>Cardiology (C-01)</option>
+<option>Intensive Care (ICU)</option>
+<option>Neurology (N-04)</option>
+<option>Pediatrics (P-10)</option>
+</select>
+</div>
+<div class="flex items-center space-x-2 bg-surface-container-lowest px-3 py-2 rounded-lg border border-outline-variant/20">
+<span class="text-xs font-bold text-on-surface-variant">Status:</span>
+<select class="border-none bg-transparent text-xs font-medium focus:ring-0 py-0 cursor-pointer">
+<option>Any Status</option>
+<option>Critical</option>
+<option>Needs Attention</option>
+<option>Stable</option>
+</select>
+</div>
+<div class="flex items-center space-x-2 bg-surface-container-lowest px-3 py-2 rounded-lg border border-outline-variant/20">
+<span class="text-xs font-bold text-on-surface-variant">Admission:</span>
+<input class="border-none bg-transparent text-xs font-medium focus:ring-0 py-0 cursor-pointer" type="date"/>
+</div>
+<div class="ml-auto flex items-center space-x-3">
+<button class="bg-primary text-on-primary px-4 py-2 rounded-lg text-xs font-bold shadow-md shadow-primary/20 hover:opacity-90 transition-opacity flex items-center space-x-2">
+<span class="material-symbols-outlined text-sm">download</span>
+<span>Export CSV</span>
+</button>
+</div>
+</section>
+<!-- Main Data Table Container -->
+<section class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<div class="overflow-x-auto custom-scrollbar">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant/10">
+<th class="px-6 py-4 text-xs font-black text-on-surface-variant uppercase tracking-wider">Patient Details</th>
+<th class="px-6 py-4 text-xs font-black text-on-surface-variant uppercase tracking-wider">Status</th>
+<th class="px-6 py-4 text-xs font-black text-on-surface-variant uppercase tracking-wider">Ward &amp; Bed</th>
+<th class="px-6 py-4 text-xs font-black text-on-surface-variant uppercase tracking-wider">Primary Physician</th>
+<th class="px-6 py-4 text-xs font-black text-on-surface-variant uppercase tracking-wider text-center">Risk Score</th>
+<th class="px-6 py-4 text-xs font-black text-on-surface-variant uppercase tracking-wider">Admission Date</th>
+<th class="px-6 py-4"></th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/5">
+<!-- Row 1: Critical -->
+<tr class="hover:bg-surface-bright transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center space-x-4">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center font-bold text-primary text-xs">EA</div>
+<div>
+<p class="text-sm font-bold text-on-surface">Elena Aris</p>
+<p class="text-[11px] text-on-surface-variant">ID: #PX-99210</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-full bg-tertiary-container text-on-tertiary-container text-[10px] font-black uppercase tracking-tight">
+<span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+<span>Critical</span>
+</span>
+</td>
+<td class="px-6 py-5">
+<p class="text-sm font-medium text-on-surface">ICU</p>
+<p class="text-[11px] text-on-surface-variant">Bed: 402-A</p>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center space-x-2">
+<img class="w-6 h-6 rounded-full border border-outline-variant/20" data-alt="Portrait of a female specialist doctor in professional medical attire with clinical environment background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUVOqN38sazQyNhYFZbsF1rBpseODgMN78yVTerEmeBDX8nQFHLVJpLd4glmdPCGWxXiwZNEJlyrV4KyfAg9Z64vFosqA6R7NMBuM1s1khL3lETH3UgwMN8_JwA6azaeqZyUXIOAMoHyQGI39GWqTYOzFdHO1sqpRZjFLuQsikXN2WDXOioQNIeMSBCIFugKhzbGHtoQtENQL2OngQwlVR6e5v2gP4yxZA7QBYlrGX-z_yancni0wrnxuaKHigbeFu0Xf5Vg-lgbw"/>
+<p class="text-xs font-medium">Dr. Sarah Chen</p>
+</div>
+</td>
+<td class="px-6 py-5 text-center">
+<div class="flex flex-col items-center">
+<span class="text-lg font-black text-tertiary">9.2</span>
+<div class="w-16 h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-tertiary" style="width: 92%"></div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 text-xs font-medium text-on-surface-variant">12 Oct 2023</td>
+<td class="px-6 py-5 text-right">
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 2: Needs Attention -->
+<tr class="hover:bg-surface-bright transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center space-x-4">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center font-bold text-primary text-xs">JM</div>
+<div>
+<p class="text-sm font-bold text-on-surface">James Miller</p>
+<p class="text-[11px] text-on-surface-variant">ID: #PX-88219</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-full bg-primary-container/10 text-primary text-[10px] font-black uppercase tracking-tight">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span>Needs Attention</span>
+</span>
+</td>
+<td class="px-6 py-5">
+<p class="text-sm font-medium text-on-surface">Cardiology</p>
+<p class="text-[11px] text-on-surface-variant">Bed: 112-B</p>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center space-x-2">
+<img class="w-6 h-6 rounded-full border border-outline-variant/20" data-alt="Close up professional headshot of a male medical professional with clean lighting and hospital interior bokeh" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvnYFXHOswPYHGv56HPBzHKmjF7qiBfAlQKi230hSQ-DAQ4WLUG7kh3HlpuO3RiCnX_XhVUZVsYlM808WBohhzXENbQIHEMlQsIoVfO2ZbT8kqvg1F1DlxKvtgNnvUuoKplm3V7TZYnwWKgdu7BXj_1Beb53I24Y7IHUoxm7iLDs-i_GZBW-4TE6kjzX2gceb6Y1nJtpcg740Uc11BW_zehOoSDt9hCrcUsjBNbO5wA4Efyjnm2Ehs7mojfPo93-oxiOPV6rvlOas"/>
+<p class="text-xs font-medium">Dr. Marcus Thorne</p>
+</div>
+</td>
+<td class="px-6 py-5 text-center">
+<div class="flex flex-col items-center">
+<span class="text-lg font-black text-primary">6.4</span>
+<div class="w-16 h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 64%"></div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 text-xs font-medium text-on-surface-variant">14 Oct 2023</td>
+<td class="px-6 py-5 text-right">
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 3: Stable -->
+<tr class="hover:bg-surface-bright transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center space-x-4">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center font-bold text-primary text-xs">SO</div>
+<div>
+<p class="text-sm font-bold text-on-surface">Sophia Ortiz</p>
+<p class="text-[11px] text-on-surface-variant">ID: #PX-77104</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container text-[10px] font-black uppercase tracking-tight">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span>Stable</span>
+</span>
+</td>
+<td class="px-6 py-5">
+<p class="text-sm font-medium text-on-surface">Neurology</p>
+<p class="text-[11px] text-on-surface-variant">Bed: 204-D</p>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center space-x-2">
+<img class="w-6 h-6 rounded-full border border-outline-variant/20" data-alt="Portrait of a young female doctor smiling confidently in a modern medical clinic setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-HKFSUKELaVA611vT7n11lLveMGZEzLaVz4CsYsFJlWOuHUfgVU9gCNJIK9XhqNi-3OZ5D3Z5YDaQ4lrbV7nts5Cs2RC52pEXeJ7cUP11cvkCVDcWsQ16IBgNp4_pQtMFl77ii2AI4MX_iE-UVrEH5dhHnEpzW5s2ljW3Q3XWmzO5D9HynZRQs1mTvsBPX-jcmGLY4HS7J46YDENpKaU1YUIDdEoBHJjmqV0PXO2At96ekNqxxkZ8NtDvXTSURAcAurEP1bx_Fi4"/>
+<p class="text-xs font-medium">Dr. Lisa Wang</p>
+</div>
+</td>
+<td class="px-6 py-5 text-center">
+<div class="flex flex-col items-center">
+<span class="text-lg font-black text-secondary">2.1</span>
+<div class="w-16 h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary" style="width: 21%"></div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 text-xs font-medium text-on-surface-variant">15 Oct 2023</td>
+<td class="px-6 py-5 text-right">
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 4: Stable -->
+<tr class="hover:bg-surface-bright transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center space-x-4">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center font-bold text-primary text-xs">RK</div>
+<div>
+<p class="text-sm font-bold text-on-surface">Robert Kincaid</p>
+<p class="text-[11px] text-on-surface-variant">ID: #PX-91288</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container text-[10px] font-black uppercase tracking-tight">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span>Stable</span>
+</span>
+</td>
+<td class="px-6 py-5">
+<p class="text-sm font-medium text-on-surface">Cardiology</p>
+<p class="text-[11px] text-on-surface-variant">Bed: 110-C</p>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center space-x-2">
+<img class="w-6 h-6 rounded-full border border-outline-variant/20" data-alt="Headshot of a male doctor in lab coat" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNE05RfxFOurStdOUsji3YiMzPJwDur3g9U3NlrphFilDJXt6c2zOGXZ4uiijPBPC3A2ubB_wk2Dwc3IyQofHwcCyB7BRmEKiLj0Vk22jYwijtIpK17d6RYQLhLVA0pfaYpkTAT0baYd5L3wNWoxW6gCMVtNe2bcJgmx1404gEefO9TZ1b02fffxNEhbu34I6M3K4egwoygm5nQWXk4GkZIU7c8AWs8CjVnv2WzPpryUyH6Lnd0LGHPxvQqDxmJ3XXdB37eYrf9XI"/>
+<p class="text-xs font-medium">Dr. Marcus Thorne</p>
+</div>
+</td>
+<td class="px-6 py-5 text-center">
+<div class="flex flex-col items-center">
+<span class="text-lg font-black text-secondary">3.5</span>
+<div class="w-16 h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary" style="width: 35%"></div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 text-xs font-medium text-on-surface-variant">10 Oct 2023</td>
+<td class="px-6 py-5 text-right">
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Shell -->
+<div class="px-6 py-4 bg-surface-container-low flex items-center justify-between">
+<p class="text-xs font-medium text-on-surface-variant">Showing 1 to 10 of 1,284 patients</p>
+<div class="flex items-center space-x-2">
+<button class="p-1.5 rounded-md hover:bg-surface-container-highest transition-colors disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="px-3 py-1 bg-primary text-on-primary rounded-md text-xs font-bold">1</button>
+<button class="px-3 py-1 hover:bg-surface-container-highest rounded-md text-xs font-medium">2</button>
+<button class="px-3 py-1 hover:bg-surface-container-highest rounded-md text-xs font-medium">3</button>
+<span class="text-xs">...</span>
+<button class="px-3 py-1 hover:bg-surface-container-highest rounded-md text-xs font-medium">129</button>
+<button class="p-1.5 rounded-md hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Contextual FAB (Restricted to relevant dashboard actions) -->
+<button class="fixed bottom-8 right-8 bg-primary text-on-primary w-14 h-14 rounded-full shadow-2xl flex items-center justify-center hover:scale-105 active:scale-95 transition-all group overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-tr from-primary to-primary-container opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<span class="material-symbols-outlined relative z-10 text-2xl" style="font-variation-settings: 'FILL' 1;">add</span>
+</button>
+</body></html>

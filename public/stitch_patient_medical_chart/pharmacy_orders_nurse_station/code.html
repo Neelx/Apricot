@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+                  "on-primary": "#ffffff",
+                  "secondary-fixed": "#94f990",
+                  "on-secondary-container": "#00731e",
+                  "tertiary": "#b91412",
+                  "primary": "#005dac",
+                  "surface-container-high": "#e4e9ed",
+                  "on-primary-container": "#fffdff",
+                  "surface-container-highest": "#dfe3e7",
+                  "surface-variant": "#dfe3e7",
+                  "on-tertiary-fixed-variant": "#930005",
+                  "tertiary-fixed": "#ffdad5",
+                  "inverse-primary": "#a5c8ff",
+                  "background": "#f6fafe",
+                  "inverse-surface": "#2c3134",
+                  "surface": "#f6fafe",
+                  "surface-container-low": "#f0f4f8",
+                  "inverse-on-surface": "#edf1f5",
+                  "secondary-container": "#91f78e",
+                  "on-secondary": "#ffffff",
+                  "tertiary-container": "#dd3228",
+                  "on-secondary-fixed-variant": "#005313",
+                  "secondary-fixed-dim": "#78dc77",
+                  "on-primary-fixed-variant": "#004786",
+                  "surface-bright": "#f6fafe",
+                  "error": "#ba1a1a",
+                  "outline-variant": "#c1c6d4",
+                  "on-primary-fixed": "#001c3a",
+                  "surface-container": "#eaeef2",
+                  "surface-container-lowest": "#ffffff",
+                  "on-tertiary-fixed": "#410001",
+                  "on-secondary-fixed": "#002204",
+                  "outline": "#717783",
+                  "on-error-container": "#93000a",
+                  "on-error": "#ffffff",
+                  "error-container": "#ffdad6",
+                  "secondary": "#006e1c",
+                  "tertiary-fixed-dim": "#ffb4a9",
+                  "primary-container": "#1976d2",
+                  "on-tertiary": "#ffffff",
+                  "on-surface-variant": "#414752",
+                  "on-tertiary-container": "#fffdff",
+                  "on-surface": "#171c1f",
+                  "surface-tint": "#005faf",
+                  "primary-fixed-dim": "#a5c8ff",
+                  "primary-fixed": "#d4e3ff",
+                  "surface-dim": "#d6dade",
+                  "on-background": "#171c1f"
+          },
+          "borderRadius": {
+                  "DEFAULT": "0.125rem",
+                  "lg": "0.5rem",
+                  "xl": "0.5rem",
+                  "full": "0.75rem"
+          },
+          "fontFamily": {
+                  "headline": ["Public Sans"],
+                  "body": ["Public Sans"],
+                  "label": ["Public Sans"]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body { font-family: 'Public Sans', sans-serif; }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .glass-effect {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(20px);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen">
+<!-- TopNavBar (Shared Component) -->
+<header class="bg-white/85 dark:bg-slate-900/85 backdrop-blur-md font-public-sans text-sm tracking-tight docked full-width top-0 sticky z-50 border-b border-slate-200/20 dark:border-slate-800/20 shadow-sm dark:shadow-none flex justify-between items-center w-full px-6 h-16">
+<div class="flex items-center gap-8">
+<div class="text-xl font-bold tracking-tighter text-blue-800 dark:text-blue-300">Ethereal Clinic</div>
+<div class="hidden md:flex gap-6">
+<span class="text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors px-2 py-1 cursor-pointer">Dashboard</span>
+<span class="text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors px-2 py-1 cursor-pointer">Patients</span>
+<span class="text-blue-700 font-bold border-b-2 border-blue-700 px-2 py-1">Pharmacy</span>
+<span class="text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors px-2 py-1 cursor-pointer">Staff</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="bg-surface-container-low px-3 py-1.5 rounded-full flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-outline" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-48" placeholder="Search orders..." type="text"/>
+</div>
+<span class="material-symbols-outlined text-outline cursor-pointer" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined text-outline cursor-pointer" data-icon="settings">settings</span>
+<img alt="Nurse Profile Avatar" class="w-8 h-8 rounded-full border-2 border-white shadow-sm" data-alt="professional nurse headshot with a friendly expression in a clinical setting with soft natural light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1BsA6jsqxjPNVRTsBkjm1e4GEkAe_OkIZE02Rm4xCtoYqpLckFisLH-VEu6Rsp17xb79t1Asd26eRFqmHQ6iCTSE_QfrsXV_MHTu_b6rztLi_qCUWusVJ1JP6qgah3SoaztFLfOy67yGCImvGKOoDu_DD8-gJZYHETcgvbmrYM-_fPfZnrnnixuPkpP8-GXOfEYgQrlIPwHL6JVQTuby7lRC6x3AkbsWVhutnpIUGhlgu_A3y-oGJ8QA5bSeFwer9LNsNz9l3SiU"/>
+</div>
+</header>
+<div class="flex min-h-screen">
+<!-- SideNavBar (Shared Component) -->
+<aside class="bg-slate-50 dark:bg-slate-950 h-screen w-64 fixed left-0 top-0 border-r-0 font-public-sans font-medium text-[14px] flex flex-col h-full p-4 space-y-2 hidden md:flex pt-20">
+<div class="mb-6 px-2">
+<div class="text-lg font-bold text-blue-900 dark:text-blue-200">Nurse Station</div>
+<div class="text-xs text-on-surface-variant">Ward 4B - Acute Care</div>
+</div>
+<nav class="flex-grow space-y-1">
+<div class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:text-blue-600 hover:translate-x-1 transition-transform duration-200 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span>Patients</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:text-blue-600 hover:translate-x-1 transition-transform duration-200 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+<span>Ward Schedule</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:text-blue-600 hover:translate-x-1 transition-transform duration-200 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="assignment_ind">assignment_ind</span>
+<span>Staff Roster</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:text-blue-600 hover:translate-x-1 transition-transform duration-200 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span>Reports &amp; Analytics</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2.5 text-blue-700 dark:text-blue-300 bg-white dark:bg-slate-800 shadow-sm rounded-lg hover:translate-x-1 transition-transform duration-200 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="medical_services">medical_services</span>
+<span>Pharmacy Orders</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:text-blue-600 hover:translate-x-1 transition-transform duration-200 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="biotech">biotech</span>
+<span>Lab Results</span>
+</div>
+</nav>
+<div class="pt-6 border-t border-slate-200/50">
+<div class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:text-blue-600 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span>Support</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:text-blue-600 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span>Logout</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-grow md:ml-64 p-6 md:p-10 bg-surface">
+<!-- Screen Header -->
+<div class="mb-10">
+<div class="flex justify-between items-end">
+<div>
+<h1 class="text-3xl font-bold tracking-tight text-on-surface mb-2">Pharmacy Orders</h1>
+<p class="text-on-surface-variant">Real-time medication dispatch tracking for Ward 4B</p>
+</div>
+<button class="bg-primary text-on-primary px-6 py-2.5 rounded-md font-medium flex items-center gap-2 shadow-sm hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-[20px]" data-icon="add">add</span>
+            New Request
+          </button>
+</div>
+</div>
+<!-- Quick Metrics Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+<div class="bg-surface-container-lowest p-6 rounded-lg shadow-sm border-l-4 border-primary">
+<div class="text-on-surface-variant text-sm font-medium mb-1">Total Active</div>
+<div class="text-3xl font-extrabold text-on-surface">14</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-lg shadow-sm border-l-4 border-tertiary">
+<div class="text-on-surface-variant text-sm font-medium mb-1">Urgent/Stat</div>
+<div class="text-3xl font-extrabold text-tertiary">03</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-lg shadow-sm border-l-4 border-secondary">
+<div class="text-on-surface-variant text-sm font-medium mb-1">In Transit</div>
+<div class="text-3xl font-extrabold text-secondary">06</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-lg shadow-sm border-l-4 border-outline-variant">
+<div class="text-on-surface-variant text-sm font-medium mb-1">Fulfilled (24h)</div>
+<div class="text-3xl font-extrabold text-on-surface">42</div>
+</div>
+</div>
+<!-- Main Order Lists Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Pending & In-Transit Column -->
+<div class="lg:col-span-2 space-y-6">
+<div class="flex items-center justify-between mb-4">
+<h2 class="text-xl font-bold text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="pending_actions">pending_actions</span>
+              Active Dispatches
+            </h2>
+<div class="flex gap-2">
+<span class="bg-surface-container-high px-3 py-1 rounded-full text-xs font-semibold text-on-surface-variant">All Patients</span>
+<span class="bg-surface-container-high px-3 py-1 rounded-full text-xs font-semibold text-on-surface-variant">Priority</span>
+</div>
+</div>
+<!-- Order Card 1: In Transit -->
+<div class="bg-surface-container-lowest rounded-lg overflow-hidden group shadow-sm">
+<div class="flex">
+<div class="w-1 bg-secondary"></div>
+<div class="p-5 flex-grow grid grid-cols-1 md:grid-cols-4 items-center gap-4">
+<div class="md:col-span-2">
+<div class="flex items-center gap-2 mb-1">
+<span class="font-bold text-lg text-on-surface">Atorvastatin Calcium</span>
+<span class="bg-secondary-fixed text-on-secondary-fixed-variant text-[10px] uppercase font-bold px-1.5 py-0.5 rounded">In Transit</span>
+</div>
+<div class="text-sm text-on-surface-variant flex gap-3">
+<span>Dose: 40mg</span>
+<span class="w-px h-4 bg-outline-variant/30"></span>
+<span>Freq: QD (Once Daily)</span>
+</div>
+<div class="mt-3 flex items-center gap-2 text-xs font-medium text-primary">
+<span class="material-symbols-outlined text-[16px]" data-icon="person">person</span>
+                    Jameson, Robert (Rm 412)
+                  </div>
+</div>
+<div class="text-sm">
+<div class="text-on-surface-variant mb-1">Dispensed</div>
+<div class="font-medium">10:45 AM</div>
+</div>
+<div class="flex justify-end">
+<button class="bg-secondary text-on-secondary text-xs px-4 py-2 rounded font-bold flex items-center gap-2 hover:bg-secondary/90 transition-colors">
+<span class="material-symbols-outlined text-[16px]" data-icon="check_circle">check_circle</span>
+                    Confirm Receipt
+                  </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Order Card 2: Requested (Urgent) -->
+<div class="bg-surface-container-lowest rounded-lg overflow-hidden group shadow-sm">
+<div class="flex">
+<div class="w-1 bg-tertiary"></div>
+<div class="p-5 flex-grow grid grid-cols-1 md:grid-cols-4 items-center gap-4">
+<div class="md:col-span-2">
+<div class="flex items-center gap-2 mb-1">
+<span class="font-bold text-lg text-on-surface">Morphine Sulfate (STAT)</span>
+<span class="bg-tertiary-fixed text-on-tertiary-fixed-variant text-[10px] uppercase font-bold px-1.5 py-0.5 rounded">Requested</span>
+</div>
+<div class="text-sm text-on-surface-variant flex gap-3">
+<span>Dose: 5mg IV</span>
+<span class="w-px h-4 bg-outline-variant/30"></span>
+<span>Freq: Once</span>
+</div>
+<div class="mt-3 flex items-center gap-2 text-xs font-medium text-primary">
+<span class="material-symbols-outlined text-[16px]" data-icon="person">person</span>
+                    Sarah Wilson (Rm 401)
+                  </div>
+</div>
+<div class="text-sm">
+<div class="text-tertiary font-bold mb-1">Waiting: 12 min</div>
+<div class="text-on-surface-variant">Req: 11:15 AM</div>
+</div>
+<div class="flex justify-end">
+<button class="border border-outline-variant text-on-surface-variant text-xs px-4 py-2 rounded font-medium hover:bg-surface-container-low transition-colors">
+                    Track Path
+                  </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Order Card 3: In Transit -->
+<div class="bg-surface-container-lowest rounded-lg overflow-hidden group shadow-sm">
+<div class="flex">
+<div class="w-1 bg-secondary"></div>
+<div class="p-5 flex-grow grid grid-cols-1 md:grid-cols-4 items-center gap-4">
+<div class="md:col-span-2">
+<div class="flex items-center gap-2 mb-1">
+<span class="font-bold text-lg text-on-surface">Amoxicillin/Clavulanate</span>
+<span class="bg-secondary-fixed text-on-secondary-fixed-variant text-[10px] uppercase font-bold px-1.5 py-0.5 rounded">In Transit</span>
+</div>
+<div class="text-sm text-on-surface-variant flex gap-3">
+<span>Dose: 875mg</span>
+<span class="w-px h-4 bg-outline-variant/30"></span>
+<span>Freq: BID (Twice Daily)</span>
+</div>
+<div class="mt-3 flex items-center gap-2 text-xs font-medium text-primary">
+<span class="material-symbols-outlined text-[16px]" data-icon="person">person</span>
+                    Miller, David (Rm 408)
+                  </div>
+</div>
+<div class="text-sm">
+<div class="text-on-surface-variant mb-1">Dispensed</div>
+<div class="font-medium">10:58 AM</div>
+</div>
+<div class="flex justify-end">
+<button class="bg-secondary text-on-secondary text-xs px-4 py-2 rounded font-bold flex items-center gap-2 hover:bg-secondary/90 transition-colors">
+<span class="material-symbols-outlined text-[16px]" data-icon="check_circle">check_circle</span>
+                    Confirm Receipt
+                  </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Completed / History Sidebar -->
+<div class="space-y-6">
+<h2 class="text-xl font-bold text-on-surface flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-outline" data-icon="history">history</span>
+            Recent Deliveries
+          </h2>
+<div class="bg-surface-container-low rounded-xl p-4 space-y-4">
+<!-- Completed Item 1 -->
+<div class="bg-surface-container-lowest p-3 rounded shadow-sm border-l-4 border-outline-variant/40">
+<div class="flex justify-between items-start mb-1">
+<span class="text-sm font-bold text-on-surface">Lisinopril</span>
+<span class="text-[10px] text-on-surface-variant">09:12 AM</span>
+</div>
+<div class="text-xs text-on-surface-variant mb-2">10mg | Daily | Rm 402</div>
+<div class="flex items-center gap-1 text-[10px] text-secondary font-bold">
+<span class="material-symbols-outlined text-[12px]" data-icon="task_alt">task_alt</span>
+                Received by Nurse Chen
+              </div>
+</div>
+<!-- Completed Item 2 -->
+<div class="bg-surface-container-lowest p-3 rounded shadow-sm border-l-4 border-outline-variant/40">
+<div class="flex justify-between items-start mb-1">
+<span class="text-sm font-bold text-on-surface">Insulin Aspart</span>
+<span class="text-[10px] text-on-surface-variant">08:45 AM</span>
+</div>
+<div class="text-xs text-on-surface-variant mb-2">6 Units | Sliding | Rm 415</div>
+<div class="flex items-center gap-1 text-[10px] text-secondary font-bold">
+<span class="material-symbols-outlined text-[12px]" data-icon="task_alt">task_alt</span>
+                Received by Nurse Miller
+              </div>
+</div>
+<!-- Completed Item 3 -->
+<div class="bg-surface-container-lowest p-3 rounded shadow-sm border-l-4 border-outline-variant/40">
+<div class="flex justify-between items-start mb-1">
+<span class="text-sm font-bold text-on-surface">Ondansetron</span>
+<span class="text-[10px] text-on-surface-variant">07:30 AM</span>
+</div>
+<div class="text-xs text-on-surface-variant mb-2">4mg ODT | PRN | Rm 409</div>
+<div class="flex items-center gap-1 text-[10px] text-secondary font-bold">
+<span class="material-symbols-outlined text-[12px]" data-icon="task_alt">task_alt</span>
+                Received by Nurse Chen
+              </div>
+</div>
+<button class="w-full text-center text-primary text-sm font-bold py-2 hover:underline">View Full Log</button>
+</div>
+<!-- Pharmacy Communication Card -->
+<div class="bg-primary-container text-on-primary-container p-6 rounded-xl relative overflow-hidden shadow-md">
+<div class="relative z-10">
+<h3 class="font-bold text-lg mb-1">Pharmacy Link</h3>
+<p class="text-xs opacity-90 mb-4">Direct line to Central Dispensing Unit</p>
+<div class="flex items-center gap-3 bg-white/20 p-2 rounded backdrop-blur-sm">
+<div class="w-8 h-8 bg-white rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[18px]" data-icon="chat">chat</span>
+</div>
+<div class="text-xs">
+<div class="font-bold">Staff Pharmacist: Dr. Lee</div>
+<div class="opacity-80">Online - Ready to assist</div>
+</div>
+</div>
+</div>
+<span class="material-symbols-outlined absolute -bottom-6 -right-6 text-[120px] opacity-10" data-icon="local_pharmacy">local_pharmacy</span>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Mobile BottomNavBar (Shared Component Pivot) -->
+<footer class="md:hidden glass-effect fixed bottom-0 left-0 right-0 h-16 flex justify-around items-center px-4 border-t-0 shadow-[0_-4px_20px_rgba(0,0,0,0.05)] z-50">
+<div class="flex flex-col items-center text-slate-500">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="text-[10px]">Patients</span>
+</div>
+<div class="flex flex-col items-center text-slate-500">
+<span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+<span class="text-[10px]">Schedule</span>
+</div>
+<div class="flex flex-col items-center text-blue-700">
+<span class="material-symbols-outlined" data-icon="medical_services" style="font-variation-settings: 'FILL' 1;">medical_services</span>
+<span class="text-[10px] font-bold">Pharmacy</span>
+</div>
+<div class="flex flex-col items-center text-slate-500">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="text-[10px]">Reports</span>
+</div>
+<div class="flex flex-col items-center text-slate-500">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+<span class="text-[10px]">Profile</span>
+</div>
+</footer>
+</body></html>

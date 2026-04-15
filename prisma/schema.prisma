@@ -1,0 +1,179 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  NURSE
+  PATIENT
+}
+
+enum DutyStatus {
+  ON_DUTY
+  OFF_DUTY
+  ON_BREAK
+}
+
+enum MilestoneStatus {
+  PENDING
+  IN_PROGRESS
+  DONE
+}
+
+model User {
+  id               String              @id @default(cuid())
+  name             String
+  email            String              @unique
+  passwordHash     String?
+  role             Role
+  dutyStatus       DutyStatus          @default(OFF_DUTY)
+  patientProfileId String?             @unique
+  patientProfile   Patient?            @relation("PatientPortal", fields: [patientProfileId], references: [id])
+  assignments      PatientAssignment[]
+  vitalsCreated    VitalEntry[]
+  labReportsLogged LabReport[]
+  activitiesLogged CareActivity[]
+  milestonesLogged RecoveryMilestone[]
+  auditLogs        AuditLog[]
+  createdAt        DateTime            @default(now())
+  updatedAt        DateTime            @updatedAt
+}
+
+model Patient {
+  id                String              @id @default(cuid())
+  medicalRecordNo   String              @unique
+  fullName          String
+  dateOfBirth       DateTime
+  bedNumber         String
+  wardId            String?
+  ward              Ward?               @relation(fields: [wardId], references: [id])
+  admissionDate     DateTime            @default(now())
+  diagnosis         String?
+  contactInfo       String?
+  assignments       PatientAssignment[]
+  vitals            VitalEntry[]
+  labReports        LabReport[]
+  careActivities    CareActivity[]
+  milestones        RecoveryMilestone[]
+  portalUsers       User[]              @relation("PatientPortal")
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime            @updatedAt
+}
+
+model Ward {
+  id        String   @id @default(cuid())
+  name      String   @unique
+  capacity  Int
+  patients  Patient[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model PatientAssignment {
+  id        String   @id @default(cuid())
+  patientId String
+  nurseId   String
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  patient Patient @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  nurse   User    @relation(fields: [nurseId], references: [id], onDelete: Cascade)
+
+  @@index([patientId, active])
+  @@index([nurseId, active])
+}
+
+model VitalEntry {
+  id                String   @id @default(cuid())
+  patientId         String
+  createdById       String
+  observedAt        DateTime
+  recordedAt        DateTime @default(now())
+  temperatureC      Float?
+  heartRateBpm      Int?
+  bpSystolicMmHg    Int?
+  bpDiastolicMmHg   Int?
+  spo2Percent       Int?
+  respiratoryRate   Int?
+  feedIntakeMl      Int?
+  feedDescription   String?
+  urineOutputMl     Int?
+  medicationToOrder String?
+  medicationStatus  String? @default("Pending")
+
+  notes             String?
+  overrideReason    String?
+  createdAt         DateTime @default(now())
+
+  patient   Patient @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  createdBy User    @relation(fields: [createdById], references: [id], onDelete: Cascade)
+
+  @@index([patientId, observedAt])
+}
+
+model CareActivity {
+  id          String   @id @default(cuid())
+  patientId   String
+  loggedById  String
+  observedAt  DateTime
+  activity    String
+  details     String
+  shareable   Boolean  @default(true)
+  createdAt   DateTime @default(now())
+
+  patient  Patient @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  loggedBy User    @relation(fields: [loggedById], references: [id], onDelete: Cascade)
+
+  @@index([patientId, observedAt])
+}
+
+model RecoveryMilestone {
+  id          String          @id @default(cuid())
+  patientId   String
+  loggedById  String
+  title       String
+  description String
+  status      MilestoneStatus @default(PENDING)
+  shareable   Boolean         @default(true)
+  createdAt   DateTime        @default(now())
+
+  patient  Patient @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  loggedBy User    @relation(fields: [loggedById], references: [id], onDelete: Cascade)
+
+  @@index([patientId, createdAt])
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  actorId    String
+  action     String
+  entityType String
+  entityId   String
+  metadata   Json?
+  createdAt  DateTime @default(now())
+
+  actor User @relation(fields: [actorId], references: [id], onDelete: Cascade)
+
+  @@index([entityType, entityId])
+  @@index([createdAt])
+}
+
+model LabReport {
+  id          String   @id @default(cuid())
+  patientId   String
+  loggedById  String
+  observedAt  DateTime
+  reportType  String
+  details     String
+  createdAt   DateTime @default(now())
+
+  patient     Patient  @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  loggedBy    User     @relation(fields: [loggedById], references: [id], onDelete: Cascade)
+
+  @@index([patientId, observedAt])
+}

@@ -1,0 +1,91 @@
+--- app/nurse/patients/[patientId]/client-view.tsx
++++ app/nurse/patients/[patientId]/client-view.tsx
+@@ -28,7 +28,12 @@
+           .then(res => res.json())
+           .then(payload => {
+             if (payload && payload.patient) {
+-              setPatient(payload.patient);
++              setPatient({
++                ...payload.patient,
++                vitals: payload.vitals,
++                careActivities: payload.activities,
++                labReports: payload.labReports || [],
++              });
+             }
+           });
+       }
+@@ -38,6 +43,12 @@
+   const lastVitalTime = patient.vitals && patient.vitals.length > 0 ? new Date(patient.vitals[0].observedAt).getTime() : null;
+   const isVitalsOverdue = lastVitalTime ? (new Date().getTime() - lastVitalTime > 2 * 60 * 60 * 1000) : true;
+ 
++  const [labReportForm, setLabReportForm] = useState({
++    observedAt: isoNow(),
++    reportType: "",
++    details: "",
++  });
++  const [labLoading, setLabLoading] = useState(false);
++
+   const submitVitals = async (e: React.FormEvent) => {
+     e.preventDefault();
+     setLoading(true);
+@@ -62,7 +73,8 @@
+         body: JSON.stringify(payload),
+       });
+ 
+-      if (res.ok) {
++      const data = await res.json();
++      if (res.ok) {
+         setVitalForm({
+           observedAt: isoNow(),
+           temperatureC: "",
+@@ -77,13 +89,45 @@
+         });
+         alert("Vitals logged successfully!");
+       } else {
+-        alert("Failed to log vitals");
++        alert(`Failed to log vitals: ${JSON.stringify(data.issues || data.error)}`);
+       }
+     } catch {
+       alert("Error occurred");
+     } finally {
+       setLoading(false);
+     }
+   };
+ 
++  const submitLabReport = async (e: React.FormEvent) => {
++    e.preventDefault();
++    setLabLoading(true);
++
++    const payload = {
++      userId: "temp",
++      observedAt: new Date(labReportForm.observedAt).toISOString(),
++      reportType: labReportForm.reportType,
++      details: labReportForm.details,
++    };
++
++    try {
++      const res = await fetch(`/api/patients/${patientId}/lab-reports`, {
++        method: "POST",
++        headers: { "Content-Type": "application/json" },
++        body: JSON.stringify(payload),
++      });
++      const data = await res.json();
++      if (res.ok) {
++        setLabReportForm({
++          observedAt: isoNow(),
++          reportType: "",
++          details: "",
++        });
++        alert("Lab Report logged successfully!");
++      } else {
++        alert(`Failed to log lab report: ${JSON.stringify(data.issues || data.error)}`);
++      }
++    } catch {
++      alert("Error occurred");
++    } finally {
++      setLabLoading(false);
++    }
++  };
++
+   return (
+     <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">

@@ -1,0 +1,41 @@
+--- app/admin/patients/[patientId]/page.tsx
++++ app/admin/patients/[patientId]/page.tsx
+@@ -30,6 +30,34 @@
+         <p className="text-slate-600">The detailed view is under construction based on the new Ethereal Clinic design system. However, this page is now accessible.</p>
+         
+         <div className="mt-8">
++          <h3 className="text-lg font-semibold mb-4 text-slate-800 border-b pb-2">Vitals Log</h3>
++          {patient.vitals && patient.vitals.length > 0 ? (
++            <div className="space-y-4">
++              {patient.vitals.map((v) => (
++                <div key={v.id} className="p-4 bg-slate-50 rounded-lg border border-slate-200">
++                  <div className="flex justify-between mb-2">
++                    <span className="font-semibold text-teal-700">Vitals</span>
++                    <span className="text-xs text-slate-500">{new Date(v.observedAt).toLocaleString()}</span>
++                  </div>
++                  <div className="text-sm text-slate-700 grid grid-cols-2 md:grid-cols-4 gap-2">
++                    {v.heartRateBpm && <div><span className="text-slate-500">HR: </span>{v.heartRateBpm} bpm</div>}
++                    {v.spo2Percent && <div><span className="text-slate-500">SpO2: </span>{v.spo2Percent}%</div>}
++                    {v.bpSystolicMmHg && v.bpDiastolicMmHg && <div><span className="text-slate-500">BP: </span>{v.bpSystolicMmHg}/{v.bpDiastolicMmHg}</div>}
++                    {v.temperatureC && <div><span className="text-slate-500">Temp: </span>{v.temperatureC}°C</div>}
++                    {v.respiratoryRate && <div><span className="text-slate-500">Resp: </span>{v.respiratoryRate} /min</div>}
++                  </div>
++                  {(v.feedDescription || v.urineOutputMl || v.medicationToOrder) && (
++                    <div className="mt-2 pt-2 border-t border-slate-200 text-sm text-slate-700">
++                      {v.feedDescription && <div><span className="text-slate-500">Feed: </span>{v.feedDescription}</div>}
++                      {v.urineOutputMl && <div><span className="text-slate-500">Urine Output: </span>{v.urineOutputMl}ml</div>}
++                      {v.medicationToOrder && <div><span className="text-slate-500">Medication: </span>{v.medicationToOrder}</div>}
++                    </div>
++                  )}
++                </div>
++              ))}
++            </div>
++          ) : (
++            <p className="text-sm text-slate-500 italic">No vitals logged yet.</p>
++          )}
++        </div>
++
++        <div className="mt-8">
+           <h3 className="text-lg font-semibold mb-4 text-slate-800 border-b pb-2">Lab Reports</h3>
+           {patient.labReports && patient.labReports.length > 0 ? (
+             <div className="space-y-4">

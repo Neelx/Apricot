@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Lab Results - Ethereal Clinic</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary": "#ffffff",
+                    "secondary-fixed": "#94f990",
+                    "on-secondary-container": "#00731e",
+                    "tertiary": "#b91412",
+                    "primary": "#005dac",
+                    "surface-container-high": "#e4e9ed",
+                    "on-primary-container": "#fffdff",
+                    "surface-container-highest": "#dfe3e7",
+                    "surface-variant": "#dfe3e7",
+                    "on-tertiary-fixed-variant": "#930005",
+                    "tertiary-fixed": "#ffdad5",
+                    "inverse-primary": "#a5c8ff",
+                    "background": "#f6fafe",
+                    "inverse-surface": "#2c3134",
+                    "surface": "#f6fafe",
+                    "surface-container-low": "#f0f4f8",
+                    "inverse-on-surface": "#edf1f5",
+                    "secondary-container": "#91f78e",
+                    "on-secondary": "#ffffff",
+                    "tertiary-container": "#dd3228",
+                    "on-secondary-fixed-variant": "#005313",
+                    "secondary-fixed-dim": "#78dc77",
+                    "on-primary-fixed-variant": "#004786",
+                    "surface-bright": "#f6fafe",
+                    "error": "#ba1a1a",
+                    "outline-variant": "#c1c6d4",
+                    "on-primary-fixed": "#001c3a",
+                    "surface-container": "#eaeef2",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-fixed": "#410001",
+                    "on-secondary-fixed": "#002204",
+                    "outline": "#717783",
+                    "on-error-container": "#93000a",
+                    "on-error": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "secondary": "#006e1c",
+                    "tertiary-fixed-dim": "#ffb4a9",
+                    "primary-container": "#1976d2",
+                    "on-tertiary": "#ffffff",
+                    "on-surface-variant": "#414752",
+                    "on-tertiary-container": "#fffdff",
+                    "on-surface": "#171c1f",
+                    "surface-tint": "#005faf",
+                    "primary-fixed-dim": "#a5c8ff",
+                    "primary-fixed": "#d4e3ff",
+                    "surface-dim": "#d6dade",
+                    "on-background": "#171c1f"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Public Sans"],
+                    "body": ["Public Sans"],
+                    "label": ["Public Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Public Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- Side Navigation Bar -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-slate-50 dark:bg-slate-950 flex flex-col p-4 space-y-2 font-public-sans font-medium text-[14px]">
+<div class="mb-8 px-2">
+<h1 class="text-lg font-bold text-blue-900 dark:text-blue-200">Nurse Station</h1>
+<p class="text-xs text-on-surface-variant opacity-70">Ward 4B - Acute Care</p>
+</div>
+<nav class="flex-grow space-y-1">
+<a class="flex items-center gap-3 px-4 py-2.5 text-slate-600 hover:text-blue-600 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span>Patients</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 text-slate-600 hover:text-blue-600 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+<span>Ward Schedule</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 text-slate-600 hover:text-blue-600 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="assignment_ind">assignment_ind</span>
+<span>Staff Roster</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 text-slate-600 hover:text-blue-600 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span>Reports &amp; Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 text-slate-600 hover:text-blue-600 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="medical_services">medical_services</span>
+<span>Pharmacy Orders</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 text-blue-700 dark:text-blue-300 bg-white dark:bg-slate-800 shadow-sm rounded-lg hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="biotech" style="font-variation-settings: 'FILL' 1;">biotech</span>
+<span>Lab Results</span>
+</a>
+</nav>
+<div class="mt-auto pt-6 border-t border-outline-variant/20 space-y-1">
+<button class="w-full bg-primary text-on-primary py-3 rounded-xl font-bold flex items-center justify-center gap-2 mb-4 hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                New Assessment
+            </button>
+<a class="flex items-center gap-3 px-4 py-2 text-slate-600 hover:text-blue-600 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span>Support</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-slate-600 hover:text-blue-600 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span>Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-64 min-h-screen">
+<!-- Top Nav Bar -->
+<header class="sticky top-0 z-50 bg-white/85 backdrop-blur-md border-b border-slate-200/20 shadow-sm flex justify-between items-center w-full px-8 h-16">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tighter text-blue-800">Ethereal Clinic</span>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm" data-icon="search">search</span>
+<input class="bg-surface-container-low border-none rounded-full pl-10 pr-4 py-1.5 text-sm w-64 focus:ring-2 focus:ring-primary/20 transition-all" placeholder="Search patient or lab ID..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-colors relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-tertiary rounded-full"></span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="flex items-center gap-3 pl-4 border-l border-slate-200">
+<div class="text-right">
+<p class="text-xs font-bold text-on-surface">Nurse Sarah J.</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-wider">Station Head</p>
+</div>
+<img alt="Nurse Profile Avatar" class="w-8 h-8 rounded-full border border-primary/20" data-alt="professional portrait of a female nurse in clinical scrubs with a kind smile in a modern clinic environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXANgoe3-VyVdBO6Ddc1HqTgu45gcLDn-02-DXMfjRtZmgCPPfcN7f8oHcImqTPsJRMt3YA8enjgjStNRaFbkKGbRLIXl74MBJ_A_zUJ1hrmaYfUlzil12npNWi4h7lBhT2XzSO5Spx6yhnG_8q5pNKY6TYi8nskGri4TJKoen6xSYw_4-FsYZN7s0wmoFbQnuyPt26kiXSxtZMNyUIX0SmGfYvwhTa0mYxD0a5jkm1d2q5INsLrQ0eXxuA2AVkKgS_Y_8m67DXiw"/>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<div class="p-8 space-y-8">
+<!-- Header Section -->
+<div class="flex justify-between items-end">
+<div>
+<h2 class="text-3xl font-extrabold tracking-tight text-on-surface">Lab Results</h2>
+<p class="text-on-surface-variant mt-1">Real-time clinical diagnostic monitoring for Ward 4B</p>
+</div>
+<div class="flex gap-2">
+<div class="flex items-center gap-2 bg-surface-container-low px-4 py-2 rounded-lg border border-outline-variant/10">
+<span class="w-2 h-2 bg-tertiary rounded-full"></span>
+<span class="text-sm font-semibold">4 Critical Alerts</span>
+</div>
+<div class="flex items-center gap-2 bg-surface-container-low px-4 py-2 rounded-lg border border-outline-variant/10">
+<span class="w-2 h-2 bg-amber-500 rounded-full"></span>
+<span class="text-sm font-semibold">12 Abnormal</span>
+</div>
+</div>
+</div>
+<!-- Dashboard Filters (Bento Style) -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+<button class="flex items-center justify-between p-4 rounded-xl bg-surface-container-lowest shadow-sm border-l-4 border-primary group hover:bg-primary-container transition-all">
+<div class="text-left">
+<p class="text-xs font-bold text-on-surface-variant uppercase tracking-widest group-hover:text-white/70">All Orders</p>
+<p class="text-2xl font-bold group-hover:text-white">42</p>
+</div>
+<span class="material-symbols-outlined text-primary group-hover:text-white" data-icon="lab_research">lab_research</span>
+</button>
+<button class="flex items-center justify-between p-4 rounded-xl bg-surface-container-lowest shadow-sm border-l-4 border-blue-400 group hover:bg-blue-600 transition-all">
+<div class="text-left">
+<p class="text-xs font-bold text-on-surface-variant uppercase tracking-widest group-hover:text-white/70">Blood Tests</p>
+<p class="text-2xl font-bold group-hover:text-white">28</p>
+</div>
+<span class="material-symbols-outlined text-blue-400 group-hover:text-white" data-icon="bloodtype">bloodtype</span>
+</button>
+<button class="flex items-center justify-between p-4 rounded-xl bg-surface-container-lowest shadow-sm border-l-4 border-indigo-400 group hover:bg-indigo-600 transition-all">
+<div class="text-left">
+<p class="text-xs font-bold text-on-surface-variant uppercase tracking-widest group-hover:text-white/70">Imaging</p>
+<p class="text-2xl font-bold group-hover:text-white">9</p>
+</div>
+<span class="material-symbols-outlined text-indigo-400 group-hover:text-white" data-icon="radiology">radiology</span>
+</button>
+<button class="flex items-center justify-between p-4 rounded-xl bg-surface-container-lowest shadow-sm border-l-4 border-emerald-400 group hover:bg-emerald-600 transition-all">
+<div class="text-left">
+<p class="text-xs font-bold text-on-surface-variant uppercase tracking-widest group-hover:text-white/70">ECG</p>
+<p class="text-2xl font-bold group-hover:text-white">5</p>
+</div>
+<span class="material-symbols-outlined text-emerald-400 group-hover:text-white" data-icon="ecg">ecg</span>
+</button>
+</div>
+<!-- Results Table -->
+<section class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<div class="px-6 py-4 border-b border-surface-container-high flex justify-between items-center">
+<h3 class="font-bold text-lg">Recent Clinical Results</h3>
+<div class="flex gap-2">
+<button class="px-3 py-1.5 text-xs font-bold rounded-md bg-surface-container-high text-on-surface-variant hover:bg-surface-container-highest transition-colors">Export PDF</button>
+<button class="px-3 py-1.5 text-xs font-bold rounded-md bg-primary text-on-primary hover:opacity-90 transition-opacity">Refresh Data</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant text-[11px] uppercase tracking-widest font-bold">
+<th class="px-6 py-4">Patient &amp; Lab ID</th>
+<th class="px-6 py-4">Test Category</th>
+<th class="px-6 py-4">Component</th>
+<th class="px-6 py-4">Result Value</th>
+<th class="px-6 py-4">Reference Range</th>
+<th class="px-6 py-4">Status</th>
+<th class="px-6 py-4 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-low">
+<!-- Critical Result -->
+<tr class="hover:bg-surface-container-low/30 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="font-bold text-on-surface">Elena Rodriguez</span>
+<span class="text-xs text-on-surface-variant">ID: #LB-9021-X</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-blue-500 text-sm" data-icon="bloodtype">bloodtype</span>
+<span class="text-sm font-medium">Blood Test</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm font-semibold">Potassium (K+)</td>
+<td class="px-6 py-4">
+<span class="text-lg font-extrabold text-tertiary">6.4 mmol/L</span>
+</td>
+<td class="px-6 py-4 text-xs text-on-surface-variant font-medium">3.5 - 5.1 mmol/L</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-tertiary-fixed text-on-tertiary-fixed-variant uppercase tracking-tighter ring-1 ring-tertiary/20 animate-pulse">Critical</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 rounded-lg hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Abnormal Result -->
+<tr class="hover:bg-surface-container-low/30 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="font-bold text-on-surface">Marcus Thorne</span>
+<span class="text-xs text-on-surface-variant">ID: #LB-8822-Y</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-indigo-500 text-sm" data-icon="radiology">radiology</span>
+<span class="text-sm font-medium">Imaging</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm font-semibold">Chest X-Ray (AP)</td>
+<td class="px-6 py-4">
+<span class="text-sm font-bold text-amber-600">Minor Pleural Effusion</span>
+</td>
+<td class="px-6 py-4 text-xs text-on-surface-variant font-medium">Clear / WNL</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 uppercase tracking-tighter ring-1 ring-amber-200">Abnormal</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 rounded-lg hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="open_in_new">open_in_new</span>
+</button>
+</td>
+</tr>
+<!-- Normal Result -->
+<tr class="hover:bg-surface-container-low/30 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="font-bold text-on-surface">Sarah Jenkins</span>
+<span class="text-xs text-on-surface-variant">ID: #LB-7120-E</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-emerald-500 text-sm" data-icon="ecg">ecg</span>
+<span class="text-sm font-medium">ECG</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm font-semibold">12-Lead ECG</td>
+<td class="px-6 py-4">
+<span class="text-sm font-bold text-on-surface">Normal Sinus Rhythm</span>
+</td>
+<td class="px-6 py-4 text-xs text-on-surface-variant font-medium">NSR @ 60-100 bpm</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-secondary-fixed text-on-secondary-fixed-variant uppercase tracking-tighter ring-1 ring-secondary/20">Normal</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 rounded-lg hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="visibility">visibility</span>
+</button>
+</td>
+</tr>
+<!-- Abnormal Result -->
+<tr class="hover:bg-surface-container-low/30 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="font-bold text-on-surface">David Wu</span>
+<span class="text-xs text-on-surface-variant">ID: #LB-4401-B</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-blue-500 text-sm" data-icon="bloodtype">bloodtype</span>
+<span class="text-sm font-medium">Blood Test</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm font-semibold">WBC Count</td>
+<td class="px-6 py-4">
+<span class="text-lg font-extrabold text-amber-600">14.2 x10⁹/L</span>
+</td>
+<td class="px-6 py-4 text-xs text-on-surface-variant font-medium">4.5 - 11.0 x10⁹/L</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 uppercase tracking-tighter ring-1 ring-amber-200">Abnormal</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 rounded-lg hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-6 py-4 bg-surface-container-low/50 flex items-center justify-between">
+<p class="text-xs font-medium text-on-surface-variant">Showing 1-12 of 42 clinical results</p>
+<div class="flex gap-1">
+<button class="w-8 h-8 flex items-center justify-center rounded bg-white shadow-sm hover:bg-primary hover:text-white transition-colors">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded hover:bg-surface-container-high transition-colors">2</button>
+<button class="w-8 h-8 flex items-center justify-center rounded hover:bg-surface-container-high transition-colors">3</button>
+<span class="px-2 self-center">...</span>
+<button class="w-8 h-8 flex items-center justify-center rounded hover:bg-surface-container-high transition-colors">8</button>
+</div>
+</div>
+</section>
+<!-- Bottom Detail Cards (Asymmetric Layout) -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Recent Imaging Card -->
+<div class="lg:col-span-2 bg-surface-container-lowest rounded-xl shadow-sm p-6 overflow-hidden relative">
+<div class="absolute top-0 right-0 p-6 opacity-5 pointer-events-none">
+<span class="material-symbols-outlined text-8xl" data-icon="radiology">radiology</span>
+</div>
+<h3 class="text-lg font-bold mb-4">Diagnostic Imaging Preview</h3>
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+<div class="space-y-2">
+<div class="aspect-square rounded-lg overflow-hidden border border-outline-variant/20 bg-slate-900 group relative">
+<img alt="Chest X-Ray scan thumbnail" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 transition-opacity" data-alt="high contrast medical x-ray image of human chest and lungs showing clear skeletal structure and pulmonary detail" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4jOfa_wG6iHJsbFqkByFbVxCParLstB4KV3yy3WqDh0iE6IyuKPdmdGp7L_M9HDlKkqZelpfMRfUyT7ANRd3xSayt3u-IyK0h4wxTQBDb2A5H8yRVfDm9kwVnqg_x2Rg9e_PUDjfq_-05ItQyf9rYZag76SkfiOYNB6cwZAGNBb6nuNkTCsEbrFn3B388KfAGLv6xqiJQzwkI_l0bZkpptswYRNWFgfJWdbjh2R4foEn5T-ZD83jCwAGgSh5r_TdcGaphuVn6x20"/>
+<div class="absolute bottom-2 left-2 px-1.5 py-0.5 bg-black/50 text-[10px] text-white rounded">2h ago</div>
+</div>
+<p class="text-[11px] font-bold text-on-surface-variant uppercase">Chest X-Ray (M. Thorne)</p>
+</div>
+<div class="space-y-2">
+<div class="aspect-square rounded-lg overflow-hidden border border-outline-variant/20 bg-slate-900 group relative">
+<img alt="Brain MRI scan thumbnail" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 transition-opacity" data-alt="medical mri scan of a human brain in axial view with highly detailed neurological structures in monochromatic black and white" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvHn8zU44EkcDIG0RHuU6iD_EeD39a2HQYP59AdyD7vIUXwQKLV460DMbskoO0pSWxkalQfegYi3xzDsan07utSxyHov6DIvV_FnbxDD_xntfeO3vgjFkVQyoe1y1WGx5qxYEAbQ5oYefYaF4wBcOs0D3oYthZCfrD3lRcxai-x-IE2rznq8qd48lRiR0ww5hf5F58GsD_A7puwkPDAMspqCZm6p_76lmrrVN5G-RItPIQ3uj7mFrhx7UbsCoxeXkBQgL9ql7Hms4"/>
+<div class="absolute bottom-2 left-2 px-1.5 py-0.5 bg-black/50 text-[10px] text-white rounded">5h ago</div>
+</div>
+<p class="text-[11px] font-bold text-on-surface-variant uppercase">MRI Brain (A. Chen)</p>
+</div>
+<div class="space-y-2">
+<div class="aspect-square rounded-lg overflow-hidden border border-outline-variant/20 bg-slate-900 group relative flex items-center justify-center bg-surface-container">
+<span class="material-symbols-outlined text-slate-400" data-icon="image_not_supported">image_not_supported</span>
+<div class="absolute bottom-2 left-2 px-1.5 py-0.5 bg-black/50 text-[10px] text-white rounded">Pending</div>
+</div>
+<p class="text-[11px] font-bold text-on-surface-variant uppercase">CT Abdomen (J. Doe)</p>
+</div>
+</div>
+</div>
+<!-- Alerts Timeline -->
+<div class="bg-surface-container-low rounded-xl p-6">
+<h3 class="text-lg font-bold mb-6">Ward Alert Timeline</h3>
+<div class="relative pl-6 space-y-6 before:content-[''] before:absolute before:left-2 before:top-2 before:bottom-2 before:w-0.5 before:bg-surface-container-highest">
+<div class="relative">
+<div class="absolute -left-6 top-1 w-4 h-4 bg-tertiary rounded-full ring-4 ring-white"></div>
+<div>
+<p class="text-xs font-bold text-tertiary uppercase">Critical Alert • 10:42 AM</p>
+<p class="text-sm font-bold text-on-surface">Potassium High (K+ 6.4)</p>
+<p class="text-xs text-on-surface-variant mt-1">Elena Rodriguez (Bed 12-A). Urgent physician review requested.</p>
+</div>
+</div>
+<div class="relative opacity-60">
+<div class="absolute -left-6 top-1 w-4 h-4 bg-amber-500 rounded-full ring-4 ring-white"></div>
+<div>
+<p class="text-xs font-bold text-amber-600 uppercase">Abnormal • 09:15 AM</p>
+<p class="text-sm font-bold text-on-surface">WBC Elevation (14.2)</p>
+<p class="text-xs text-on-surface-variant mt-1">David Wu (Bed 08-B). Monitor for febrile status.</p>
+</div>
+</div>
+<div class="relative opacity-40">
+<div class="absolute -left-6 top-1 w-4 h-4 bg-primary rounded-full ring-4 ring-white"></div>
+<div>
+<p class="text-xs font-bold text-primary uppercase">Lab Released • 08:30 AM</p>
+<p class="text-sm font-bold text-on-surface">Lipid Panel Results</p>
+<p class="text-xs text-on-surface-variant mt-1">Results published for Ward 4B routine rounds.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- FAB for quick action - Hidden on some screens but appropriate here for nursing tasks -->
+<button class="fixed bottom-8 right-8 bg-primary text-on-primary w-14 h-14 rounded-full flex items-center justify-center shadow-[0_24px_24px_rgba(23,28,31,0.06)] hover:scale-110 transition-transform z-50">
+<span class="material-symbols-outlined" data-icon="add_chart" style="font-variation-settings: 'FILL' 1;">add_chart</span>
+</button>
+</body></html>

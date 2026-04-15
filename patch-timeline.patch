@@ -1,0 +1,24 @@
+--- app/nurse/patients/[patientId]/client-view.tsx
++++ app/nurse/patients/[patientId]/client-view.tsx
+@@ -250,6 +250,21 @@
+           ) : (
+             <p className="text-sm text-slate-400 italic">No vitals logged yet.</p>
+           )}
++
++          <h4 className="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-2 border-b pb-1 mt-6">Lab Reports</h4>
++          {patient.labReports && patient.labReports.length > 0 ? (
++            patient.labReports.map((report: any) => (
++              <div key={report.id} className="p-3 bg-indigo-50 rounded-lg border border-indigo-100 text-sm">
++                <div className="flex justify-between items-center text-indigo-800 text-xs mb-1">
++                  <span>{format(new Date(report.observedAt), "PPpp")}</span>
++                </div>
++                <p className="font-semibold text-indigo-900">{report.reportType}</p>
++                <p className="text-indigo-700 mt-1 whitespace-pre-wrap">{report.details}</p>
++              </div>
++            ))
++          ) : (
++            <p className="text-sm text-slate-400 italic">No lab reports yet.</p>
++          )}
+ 
+           <h4 className="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-2 border-b pb-1 mt-6">Care Activities</h4>
+           {patient.careActivities && patient.careActivities.length > 0 ? (

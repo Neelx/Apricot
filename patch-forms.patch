@@ -1,0 +1,48 @@
+--- app/nurse/patients/[patientId]/client-view.tsx
++++ app/nurse/patients/[patientId]/client-view.tsx
+@@ -121,6 +121,7 @@
+       )}
+ 
+       {/* Log New Vitals Form */}
++      <div className="flex flex-col gap-6">
+       <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+         <div className="p-4 border-b border-slate-100 bg-slate-50">
+           <h3 className="font-semibold text-slate-800">Log Vitals</h3>
+@@ -185,6 +186,41 @@
+           </form>
+         </div>
+       </div>
++
++      {/* Log Lab Report Form */}
++      <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
++        <div className="p-4 border-b border-slate-100 bg-slate-50">
++          <h3 className="font-semibold text-slate-800">Log Lab Report</h3>
++        </div>
++        <div className="p-4">
++          <form onSubmit={submitLabReport} className="space-y-4 text-sm">
++            <div>
++              <label className="block text-slate-600 mb-1">Time Observed</label>
++              <input type="datetime-local" className="w-full border border-slate-300 p-2 rounded-lg" value={labReportForm.observedAt} onChange={(e) => setLabReportForm({ ...labReportForm, observedAt: e.target.value })} />
++            </div>
++            <div>
++              <label className="block text-slate-600 mb-1">Report Type</label>
++              <input type="text" placeholder="e.g., Blood Test, X-Ray" className="w-full border border-slate-300 p-2 rounded-lg" required value={labReportForm.reportType} onChange={(e) => setLabReportForm({ ...labReportForm, reportType: e.target.value })} />
++            </div>
++            <div>
++              <label className="block text-slate-600 mb-1">Details</label>
++              <textarea placeholder="e.g., Hemoglobin 14g/dL..." className="w-full border border-slate-300 p-2 rounded-lg" rows={3} required value={labReportForm.details} onChange={(e) => setLabReportForm({ ...labReportForm, details: e.target.value })} />
++            </div>
++            <button 
++              type="submit" 
++              disabled={labLoading}
++              className="w-full mt-2 bg-indigo-700 text-white font-medium py-2.5 rounded-lg hover:bg-indigo-800 transition disabled:opacity-50"
++            >
++              {labLoading ? "Saving..." : "Save Report"}
++            </button>
++          </form>
++        </div>
++      </div>
++      </div>
+ 
+       {/* Patient Timeline */}
+       <div className="lg:col-span-2 bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">

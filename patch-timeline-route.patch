@@ -1,0 +1,29 @@
+--- app/api/patients/[patientId]/timeline/route.ts
++++ app/api/patients/[patientId]/timeline/route.ts
+@@ -31,7 +31,7 @@
+       return NextResponse.json({ error: "Patient not found" }, { status: 404 });
+     }
+ 
+-    const [vitals, activities, milestones] = await Promise.all([
++    const [vitals, activities, milestones, labReports] = await Promise.all([
+       db.vitalEntry.findMany({
+         where: { patientId },
+         orderBy: { observedAt: "desc" },
+@@ -64,9 +64,17 @@
+           loggedBy: { select: { name: true, role: true } },
+         },
+       }),
++      db.labReport.findMany({
++        where: { patientId },
++        orderBy: { observedAt: "desc" },
++        take: 30,
++        include: {
++          loggedBy: { select: { name: true, role: true } },
++        },
++      }),
+     ]);
+ 
+-    return NextResponse.json({ patient, vitals, activities, milestones });
++    return NextResponse.json({ patient, vitals, activities, milestones, labReports });
+   } catch (error) {
+     return NextResponse.json(

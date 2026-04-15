@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>New Patient Admission | Ethereal Clinic</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-primary": "#a5c8ff",
+                    "background": "#f6fafe",
+                    "inverse-surface": "#2c3134",
+                    "surface": "#f6fafe",
+                    "surface-container-low": "#f0f4f8",
+                    "inverse-on-surface": "#edf1f5",
+                    "secondary-container": "#91f78e",
+                    "on-secondary": "#ffffff",
+                    "tertiary-container": "#dd3228",
+                    "on-secondary-fixed-variant": "#005313",
+                    "on-primary": "#ffffff",
+                    "secondary-fixed": "#94f990",
+                    "on-secondary-container": "#00731e",
+                    "tertiary": "#b91412",
+                    "primary": "#005dac",
+                    "surface-container-high": "#e4e9ed",
+                    "on-primary-container": "#fffdff",
+                    "surface-container-highest": "#dfe3e7",
+                    "surface-variant": "#dfe3e7",
+                    "on-tertiary-fixed-variant": "#930005",
+                    "tertiary-fixed": "#ffdad5",
+                    "primary-container": "#1976d2",
+                    "on-tertiary": "#ffffff",
+                    "on-surface-variant": "#414752",
+                    "on-tertiary-container": "#fffdff",
+                    "on-surface": "#171c1f",
+                    "surface-tint": "#005faf",
+                    "primary-fixed-dim": "#a5c8ff",
+                    "primary-fixed": "#d4e3ff",
+                    "surface-dim": "#d6dade",
+                    "on-background": "#171c1f",
+                    "secondary-fixed-dim": "#78dc77",
+                    "on-primary-fixed-variant": "#004786",
+                    "surface-bright": "#f6fafe",
+                    "error": "#ba1a1a",
+                    "outline-variant": "#c1c6d4",
+                    "on-primary-fixed": "#001c3a",
+                    "surface-container": "#eaeef2",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-fixed": "#410001",
+                    "on-secondary-fixed": "#002204",
+                    "outline": "#717783",
+                    "on-error-container": "#93000a",
+                    "on-error": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "secondary": "#006e1c",
+                    "tertiary-fixed-dim": "#ffb4a9"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Public Sans"],
+                    "body": ["Public Sans"],
+                    "label": ["Public Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Public Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #dfe3e7; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen overflow-x-hidden">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-white/85 backdrop-blur-md shadow-sm flex justify-between items-center px-6 h-16">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold text-blue-700 font-public-sans tracking-tight">Ethereal Clinic</span>
+<div class="hidden md:flex items-center bg-slate-100 px-3 py-1.5 rounded-lg w-64">
+<span class="material-symbols-outlined text-slate-400 text-sm">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-full placeholder:text-slate-400" placeholder="Search patients..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="bg-primary text-on-primary px-4 py-2 rounded-md text-sm font-medium hover:bg-primary-container transition-colors">New Assessment</button>
+<div class="flex items-center gap-2 text-slate-500">
+<button class="p-2 hover:bg-slate-100 rounded-full transition-colors"><span class="material-symbols-outlined">notifications</span></button>
+<button class="p-2 hover:bg-slate-100 rounded-full transition-colors"><span class="material-symbols-outlined">help_outline</span></button>
+</div>
+<div class="h-8 w-8 rounded-full bg-slate-200 overflow-hidden ml-2">
+<img class="h-full w-full object-cover" data-alt="Professional administrator profile portrait with neutral background and clinical attire" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfXKN_7kNJ1iSqydwIRpOf0TFPi1i7lDqk7r91dHSAGVtO3Rv1ABMFQEasMMNryz2KsfP074OcReSj0Vs8pgopSj-IT8vKmhYmM6GTeV8McyieJrTejWs5tADT0PFMpY5XdEio48RcFCS4D0kNEVAJ2syI-Zw8ffyRKF9NL-cO_nR1JUFDyQK4hTR_ZVNjOvJHep67oxsnSFJ_DfBV1CebijE0yVBhoDGOjt5q0N9VWRuF-Z9iRBaCt-AoQJdHg-_o9C-a71ecuW4"/>
+</div>
+</div>
+</nav>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-64 pt-16 z-40 bg-slate-50 flex flex-col tonal-shift">
+<div class="p-6">
+<h2 class="text-lg font-black text-blue-800 uppercase tracking-wider">Admin Portal</h2>
+<p class="text-xs text-slate-500 font-medium">Superadmin Access</p>
+</div>
+<div class="flex flex-col space-y-1 py-4 flex-grow overflow-y-auto custom-scrollbar">
+<a class="text-slate-600 px-4 py-3 mx-2 flex items-center gap-3 hover:bg-blue-50 hover:text-blue-700 transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<!-- Active Mapping: 'Patient Records' selected as it is the closest match for Patient Care panel -->
+<a class="bg-white text-blue-700 shadow-sm rounded-lg mx-2 px-4 py-3 flex items-center gap-3 transition-all" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">personal_injury</span>
+<span class="text-sm font-semibold">Patient Records</span>
+</a>
+<a class="text-slate-600 px-4 py-3 mx-2 flex items-center gap-3 hover:bg-blue-50 hover:text-blue-700 transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="text-sm font-medium">Staff Directory</span>
+</a>
+<a class="text-slate-600 px-4 py-3 mx-2 flex items-center gap-3 hover:bg-blue-50 hover:text-blue-700 transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">domain</span>
+<span class="text-sm font-medium">Ward Oversight</span>
+</a>
+<a class="text-slate-600 px-4 py-3 mx-2 flex items-center gap-3 hover:bg-blue-50 hover:text-blue-700 transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">monitoring</span>
+<span class="text-sm font-medium">Analytics</span>
+</a>
+</div>
+<div class="p-4 mt-auto border-t border-slate-200/50">
+<a class="text-slate-600 px-4 py-3 flex items-center gap-3 hover:bg-blue-50 hover:text-blue-700 transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">contact_support</span>
+<span class="text-sm font-medium">Support</span>
+</a>
+<a class="text-slate-600 px-4 py-3 flex items-center gap-3 hover:bg-blue-50 hover:text-blue-700 transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="text-sm font-medium">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-16 min-h-screen">
+<div class="max-w-5xl mx-auto p-10">
+<!-- Breadcrumbs / Context Header -->
+<header class="mb-10">
+<div class="flex items-center gap-2 text-on-surface-variant text-sm mb-2 font-medium">
+<span>Patient Care</span>
+<span class="material-symbols-outlined text-xs">chevron_right</span>
+<span class="text-primary">New Patient Admission</span>
+</div>
+<h1 class="text-3xl font-bold tracking-tight text-on-surface">Patient Admission Intake</h1>
+<p class="text-on-surface-variant mt-1">Complete all mandatory clinical fields to initiate ward assignment and treatment protocol.</p>
+</header>
+<form class="space-y-10 pb-20">
+<!-- Section 1: Personal Information -->
+<section class="bg-surface-container-low p-8 rounded-xl relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-primary"></div>
+<div class="flex items-center gap-3 mb-8">
+<span class="bg-primary-container/10 p-2 rounded-lg">
+<span class="material-symbols-outlined text-primary">account_circle</span>
+</span>
+<h3 class="text-xl font-bold text-on-surface">Personal Information</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<div class="md:col-span-6">
+<label class="block text-sm font-bold text-on-surface-variant mb-2">Full Name</label>
+<input class="w-full bg-surface-container-lowest border-none rounded-md px-4 py-3 focus:ring-2 focus:ring-primary/20 focus:border-primary border-b-2 border-transparent transition-all" placeholder="Enter patient's legal name" type="text"/>
+</div>
+<div class="md:col-span-3">
+<label class="block text-sm font-bold text-on-surface-variant mb-2">Date of Birth</label>
+<input class="w-full bg-surface-container-lowest border-none rounded-md px-4 py-3 focus:ring-2 focus:ring-primary/20 focus:border-primary border-b-2 border-transparent transition-all" type="date"/>
+</div>
+<div class="md:col-span-3">
+<label class="block text-sm font-bold text-on-surface-variant mb-2">Gender</label>
+<select class="w-full bg-surface-container-lowest border-none rounded-md px-4 py-3 focus:ring-2 focus:ring-primary/20 focus:border-primary border-b-2 border-transparent transition-all">
+<option>Select Gender</option>
+<option>Male</option>
+<option>Female</option>
+<option>Non-binary</option>
+<option>Prefer not to say</option>
+</select>
+</div>
+<div class="md:col-span-4">
+<label class="block text-sm font-bold text-on-surface-variant mb-2">National ID / SSN</label>
+<input class="w-full bg-surface-container-lowest border-none rounded-md px-4 py-3 focus:ring-2 focus:ring-primary/20 focus:border-primary border-b-2 border-transparent transition-all" placeholder="XXX-XX-XXXX" type="text"/>
+</div>
+<div class="md:col-span-4">
+<label class="block text-sm font-bold text-on-surface-variant mb-2">Email Address</label>
+<input class="w-full bg-surface-container-lowest border-none rounded-md px-4 py-3 focus:ring-2 focus:ring-primary/20 focus:border-primary border-b-2 border-transparent transition-all" placeholder="name@example.com" type="email"/>
+</div>
+<div class="md:col-span-4">
+<label class="block text-sm font-bold text-on-surface-variant mb-2">Phone Number</label>
+<input class="w-full bg-surface-container-lowest border-none rounded-md px-4 py-3 focus:ring-2 focus:ring-primary/20 focus:border-primary border-b-2 border-transparent transition-all" placeholder="+1 (555) 000-0000" type="tel"/>
+</div>
+</div>
+</section>
+<!-- Section 2: Emergency Contact -->
+<section class="bg-surface-container-low p-8 rounded-xl relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-secondary"></div>
+<div class="flex items-center gap-3 mb-8">
+<span class="bg-secondary/10 p-2 rounded-lg">
+<span class="material-symbols-outlined text-secondary">contact_emergency</span>
+</span>
+<h3 class="text-xl font-bold text-on-surface">Emergency Contact</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div>
+<label class="block text-sm font-bold text-on-surface-variant mb-2">Contact Name</label>
+<input class="w-full bg-surface-container-lowest border-none rounded-md px-4 py-3 focus:ring-2 focus:ring-secondary/20 focus:border-secondary border-b-2 border-transparent transition-all" placeholder="Full name" type="text"/>
+</div>
+<div>
+<label class="block text-sm font-bold text-on-surface-variant mb-2">Relationship</label>
+<select class="w-full bg-surface-container-lowest border-none rounded-md px-4 py-3 focus:ring-2 focus:ring-secondary/20 focus:border-secondary border-b-2 border-transparent transition-all">
+<option>Select Relationship</option>
+<option>Spouse</option>
+<option>Parent</option>
+<option>Sibling</option>
+<option>Guardian</option>
+<option>Friend</option>
+</select>
+</div>
+<div>
+<label class="block text-sm font-bold text-on-surface-variant mb-2">Emergency Phone</label>
+<input class="w-full bg-surface-container-lowest border-none rounded-md px-4 py-3 focus:ring-2 focus:ring-secondary/20 focus:border-secondary border-b-2 border-transparent transition-all" placeholder="+1 (555) 000-0000" type="tel"/>
+</div>
+</div>
+</section>
+<!-- Section 3: Medical Intake -->
+<section class="bg-surface-container-low p-8 rounded-xl relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-tertiary"></div>
+<div class="flex items-center gap-3 mb-8">
+<span class="bg-tertiary/10 p-2 rounded-lg">
+<span class="material-symbols-outlined text-tertiary">clinical_notes</span>
+</span>
+<h3 class="text-xl font-bold text-on-surface">Medical Intake</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<div class="md:col-span-8">
+<label class="block text-sm font-bold text-on-surface-variant mb-2">Primary Diagnosis</label>
+<textarea class="w-full bg-surface-container-lowest border-none rounded-md px-4 py-3 focus:ring-2 focus:ring-tertiary/20 focus:border-tertiary border-b-2 border-transparent transition-all resize-none" placeholder="Clinical summary of reason for admission..." rows="3"></textarea>
+</div>
+<div class="md:col-span-4 flex flex-col justify-between">
+<div>
+<label class="block text-sm font-bold text-on-surface-variant mb-2">Blood Type</label>
+<div class="grid grid-cols-4 gap-2">
+<button class="py-2 text-xs font-bold rounded-md bg-surface-container-highest hover:bg-tertiary hover:text-white transition-all" type="button">A+</button>
+<button class="py-2 text-xs font-bold rounded-md bg-surface-container-highest hover:bg-tertiary hover:text-white transition-all" type="button">A-</button>
+<button class="py-2 text-xs font-bold rounded-md bg-surface-container-highest hover:bg-tertiary hover:text-white transition-all" type="button">B+</button>
+<button class="py-2 text-xs font-bold rounded-md bg-surface-container-highest hover:bg-tertiary hover:text-white transition-all" type="button">B-</button>
+<button class="py-2 text-xs font-bold rounded-md bg-surface-container-highest hover:bg-tertiary hover:text-white transition-all" type="button">O+</button>
+<button class="py-2 text-xs font-bold rounded-md bg-surface-container-highest hover:bg-tertiary hover:text-white transition-all" type="button">O-</button>
+<button class="py-2 text-xs font-bold rounded-md bg-surface-container-highest hover:bg-tertiary hover:text-white transition-all" type="button">AB+</button>
+<button class="py-2 text-xs font-bold rounded-md bg-surface-container-highest hover:bg-tertiary hover:text-white transition-all" type="button">AB-</button>
+</div>
+</div>
+</div>
+<!-- Highly Visible Allergies Field -->
+<div class="md:col-span-12">
+<div class="bg-tertiary-fixed p-5 rounded-lg border-2 border-tertiary-fixed-dim">
+<label class="flex items-center gap-2 text-sm font-black text-on-tertiary-fixed mb-3">
+<span class="material-symbols-outlined text-lg">warning</span>
+                                    KNOWN ALLERGIES
+                                </label>
+<input class="w-full bg-white border-none rounded-md px-4 py-3 focus:ring-2 focus:ring-tertiary/20 text-on-tertiary-fixed font-bold placeholder:text-slate-400" placeholder="List all drug, food, or environmental allergies (NKA if none)" type="text"/>
+</div>
+</div>
+<div class="md:col-span-12">
+<label class="block text-sm font-bold text-on-surface-variant mb-2">Current Medications</label>
+<input class="w-full bg-surface-container-lowest border-none rounded-md px-4 py-3 focus:ring-2 focus:ring-tertiary/20 focus:border-tertiary border-b-2 border-transparent transition-all" placeholder="List current medications and dosages" type="text"/>
+</div>
+</div>
+</section>
+<!-- Section 4: Admission Details -->
+<section class="bg-surface-container-low p-8 rounded-xl relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-primary-container"></div>
+<div class="flex items-center gap-3 mb-8">
+<span class="bg-primary-container/10 p-2 rounded-lg">
+<span class="material-symbols-outlined text-primary-container">apartment</span>
+</span>
+<h3 class="text-xl font-bold text-on-surface">Admission Details</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<div>
+<label class="block text-sm font-bold text-on-surface-variant mb-2">Ward Selection</label>
+<select class="w-full bg-surface-container-lowest border-none rounded-md px-4 py-3 focus:ring-2 focus:ring-primary/20 focus:border-primary border-b-2 border-transparent transition-all">
+<option>Select Ward</option>
+<option>Cardiology (C1)</option>
+<option>Intensive Care (ICU-A)</option>
+<option>Neurology (N3)</option>
+<option>General Surgery (G1)</option>
+<option>Pediatrics (P2)</option>
+</select>
+</div>
+<div>
+<label class="block text-sm font-bold text-on-surface-variant mb-2">Bed Assignment</label>
+<input class="w-full bg-surface-container-lowest border-none rounded-md px-4 py-3 focus:ring-2 focus:ring-primary/20 focus:border-primary border-b-2 border-transparent transition-all" placeholder="Room/Bed e.g. 302-B" type="text"/>
+</div>
+<div>
+<label class="block text-sm font-bold text-on-surface-variant mb-2">Admitting Doctor</label>
+<select class="w-full bg-surface-container-lowest border-none rounded-md px-4 py-3 focus:ring-2 focus:ring-primary/20 focus:border-primary border-b-2 border-transparent transition-all">
+<option>Select Physician</option>
+<option>Dr. Elena Vance</option>
+<option>Dr. Marcus Holloway</option>
+<option>Dr. Sarah Chen</option>
+<option>Dr. Robert Aris</option>
+</select>
+</div>
+<div>
+<label class="block text-sm font-bold text-on-surface-variant mb-2">Insurance Provider</label>
+<input class="w-full bg-surface-container-lowest border-none rounded-md px-4 py-3 focus:ring-2 focus:ring-primary/20 focus:border-primary border-b-2 border-transparent transition-all" placeholder="Carrier Name" type="text"/>
+</div>
+</div>
+</section>
+<!-- Form Actions -->
+<footer class="flex items-center justify-end gap-4 pt-10 border-t border-surface-container-highest">
+<button class="px-8 py-3 rounded-md text-slate-600 font-bold hover:bg-slate-100 transition-all" type="button">Cancel</button>
+<button class="px-10 py-3 bg-primary text-on-primary rounded-md font-bold shadow-md hover:bg-primary-container active:scale-[0.98] transition-all flex items-center gap-2" type="submit">
+<span class="material-symbols-outlined text-lg">check_circle</span>
+                        Save Patient
+                    </button>
+</footer>
+</form>
+</div>
+</main>
+<!-- Floating Action Assistance (Contextual) -->
+<div class="fixed bottom-8 right-8 z-50">
+<button class="bg-surface-container-lowest border border-outline-variant/30 text-on-surface shadow-2xl p-4 rounded-full flex items-center gap-3 hover:bg-surface-container-low transition-all">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">help</span>
+<span class="text-sm font-bold pr-2">Admission Guide</span>
+</button>
+</div>
+</body></html>

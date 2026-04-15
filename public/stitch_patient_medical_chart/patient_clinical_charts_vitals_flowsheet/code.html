@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+                  "surface-container-high": "#e4e9ed",
+                  "primary-container": "#1976d2",
+                  "on-error-container": "#93000a",
+                  "surface-container-highest": "#dfe3e7",
+                  "on-secondary-fixed": "#002204",
+                  "on-primary": "#ffffff",
+                  "secondary-fixed-dim": "#78dc77",
+                  "outline": "#717783",
+                  "on-secondary-container": "#00731e",
+                  "tertiary-fixed": "#ffdad5",
+                  "outline-variant": "#c1c6d4",
+                  "error": "#ba1a1a",
+                  "tertiary": "#b91412",
+                  "on-primary-container": "#fffdff",
+                  "inverse-primary": "#a5c8ff",
+                  "surface": "#f6fafe",
+                  "tertiary-fixed-dim": "#ffb4a9",
+                  "primary": "#005dac",
+                  "on-background": "#171c1f",
+                  "secondary": "#006e1c",
+                  "surface-container": "#eaeef2",
+                  "inverse-on-surface": "#edf1f5",
+                  "error-container": "#ffdad6",
+                  "on-secondary-fixed-variant": "#005313",
+                  "surface-container-lowest": "#ffffff",
+                  "on-tertiary-fixed-variant": "#930005",
+                  "primary-fixed": "#d4e3ff",
+                  "surface-bright": "#f6fafe",
+                  "primary-fixed-dim": "#a5c8ff",
+                  "tertiary-container": "#dd3228",
+                  "on-tertiary-fixed": "#410001",
+                  "surface-dim": "#d6dade",
+                  "secondary-container": "#91f78e",
+                  "background": "#f6fafe",
+                  "on-error": "#ffffff",
+                  "on-surface-variant": "#414752",
+                  "on-surface": "#171c1f",
+                  "surface-variant": "#dfe3e7",
+                  "on-primary-fixed": "#001c3a",
+                  "inverse-surface": "#2c3134",
+                  "on-tertiary": "#ffffff",
+                  "on-tertiary-container": "#fffdff",
+                  "on-secondary": "#ffffff",
+                  "on-primary-fixed-variant": "#004786",
+                  "surface-tint": "#005faf",
+                  "surface-container-low": "#f0f4f8",
+                  "secondary-fixed": "#94f990"
+          },
+          "borderRadius": {
+                  "DEFAULT": "0.125rem",
+                  "lg": "0.25rem",
+                  "xl": "0.5rem",
+                  "full": "0.75rem"
+          },
+          "fontFamily": {
+                  "headline": ["Public Sans"],
+                  "body": ["Public Sans"],
+                  "label": ["Public Sans"]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    body { font-family: 'Public Sans', sans-serif; }
+    .glass-nav {
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar Implementation -->
+<nav class="fixed top-0 w-full z-50 flex justify-between items-center px-6 h-16 w-full bg-white/85 backdrop-blur-md shadow-sm shadow-blue-900/5 tonal-shift bg-slate-50/80">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold text-blue-900 font-public-sans tracking-tight">Ethereal Clinic</span>
+<div class="hidden md:flex items-center gap-6">
+<a class="text-slate-500 hover:bg-slate-100 transition-colors px-3 py-2 rounded-md" href="#">Patients</a>
+<a class="text-slate-500 hover:bg-slate-100 transition-colors px-3 py-2 rounded-md" href="#">Schedule</a>
+<a class="text-blue-700 font-semibold border-b-2 border-blue-600 px-3 py-2" href="#">Vitals</a>
+<a class="text-slate-500 hover:bg-slate-100 transition-colors px-3 py-2 rounded-md" href="#">Reports</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 hover:bg-slate-100 transition-colors rounded-full relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-tertiary rounded-full"></span>
+</button>
+<div class="flex items-center gap-2 pl-4 border-l border-outline-variant/30">
+<div class="text-right hidden sm:block">
+<p class="text-xs font-bold text-on-surface">Nurse Sarah Miller</p>
+<p class="text-[10px] text-on-surface-variant">RN, BSN - Unit 4</p>
+</div>
+<span class="material-symbols-outlined text-3xl text-primary" data-icon="account_circle">account_circle</span>
+</div>
+</div>
+</nav>
+<!-- SideNavBar Implementation -->
+<aside class="h-screen w-64 fixed left-0 top-0 pt-20 bg-slate-50 tonal-shift bg-slate-100 flex flex-col gap-2 py-4 pr-4">
+<!-- Active Patient Profile Header -->
+<div class="px-6 mb-6">
+<div class="flex items-center gap-3 p-3 bg-white rounded-xl shadow-sm">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-primary font-bold">JD</div>
+<div>
+<h3 class="text-sm font-bold text-on-surface">John Doe</h3>
+<p class="text-[11px] text-on-surface-variant font-medium">Room 402-B</p>
+</div>
+</div>
+<div class="mt-4 px-2">
+<p class="text-[10px] uppercase tracking-wider text-on-surface-variant font-bold mb-1">Diagnosis</p>
+<p class="text-xs text-on-surface leading-tight">Post-Stroke Rehab (L-Side)</p>
+</div>
+</div>
+<!-- Nav Links -->
+<div class="space-y-1">
+<a class="flex items-center gap-3 px-6 py-2.5 text-slate-600 hover:text-blue-600 hover:pl-7 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="dashboard">dashboard</span>
+<span class="font-medium text-sm">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-2.5 text-slate-600 hover:text-blue-600 hover:pl-7 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="groups">groups</span>
+<span class="font-medium text-sm">Patient List</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-2.5 text-blue-700 font-bold bg-white rounded-r-full shadow-sm hover:pl-7 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="vital_signs">vital_signs</span>
+<span class="font-medium text-sm">Vitals</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-2.5 text-slate-600 hover:text-blue-600 hover:pl-7 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="opacity">opacity</span>
+<span class="font-medium text-sm">Intake/Output</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-2.5 text-slate-600 hover:text-blue-600 hover:pl-7 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="medication">medication</span>
+<span class="font-medium text-sm">Medications</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-2.5 text-slate-600 hover:text-blue-600 hover:pl-7 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="edit_note">edit_note</span>
+<span class="font-medium text-sm">Nurse Notes</span>
+</a>
+</div>
+<div class="mt-auto px-4 pb-4">
+<button class="w-full py-2.5 bg-primary text-on-primary rounded-lg font-bold text-sm shadow-md flex items-center justify-center gap-2 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+        New Assessment
+      </button>
+<div class="mt-4 flex flex-col gap-1 border-t border-outline-variant pt-4">
+<a class="flex items-center gap-3 px-2 py-2 text-slate-500 text-xs hover:text-blue-600" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="settings">settings</span>
+<span>Settings</span>
+</a>
+<a class="flex items-center gap-3 px-2 py-2 text-slate-500 text-xs hover:text-blue-600" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="help">help</span>
+<span>Support</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-20 p-8 min-h-screen">
+<!-- Header Section -->
+<div class="flex justify-between items-end mb-8">
+<div>
+<h1 class="text-2xl font-bold tracking-tight text-on-surface">Vitals Flowsheet</h1>
+<p class="text-on-surface-variant text-sm mt-1">Last Update: Oct 24, 2023 - 09:12 AM</p>
+</div>
+<div class="flex gap-3">
+<button class="px-6 py-2.5 border-2 border-primary text-primary rounded-md font-bold text-sm hover:bg-primary/5 transition-colors">
+          Save Chart
+        </button>
+<button class="px-6 py-2.5 bg-gradient-to-r from-primary to-primary-container text-on-primary rounded-md font-bold text-sm shadow-lg shadow-primary/20 hover:opacity-90 transition-opacity">
+          New Entry
+        </button>
+</div>
+</div>
+<!-- Tabbed Navigation -->
+<div class="flex gap-2 mb-6 border-b border-surface-container-high pb-px">
+<button class="px-6 py-2 font-bold text-sm text-primary border-b-2 border-primary">Vitals</button>
+<button class="px-6 py-2 font-medium text-sm text-on-surface-variant hover:bg-surface-container-low transition-colors rounded-t-md">Intake/Output</button>
+<button class="px-6 py-2 font-medium text-sm text-on-surface-variant hover:bg-surface-container-low transition-colors rounded-t-md">MAR (Medications)</button>
+<button class="px-6 py-2 font-medium text-sm text-on-surface-variant hover:bg-surface-container-low transition-colors rounded-t-md">Nurse Notes</button>
+</div>
+<!-- Flowsheet Grid Card -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden ring-1 ring-black/[0.02]">
+<!-- Time Header -->
+<div class="flex border-b border-surface-container-high">
+<div class="w-48 flex-shrink-0 p-4 bg-surface-container-low font-bold text-[11px] text-on-surface-variant uppercase tracking-wider flex items-center">
+          Clinical Metric
+        </div>
+<div class="flex flex-1">
+<div class="flex-1 p-4 text-center border-l border-surface-container-high font-bold text-[11px] text-on-surface-variant">06:00</div>
+<div class="flex-1 p-4 text-center border-l border-surface-container-high font-bold text-[11px] text-on-surface-variant">07:00</div>
+<div class="flex-1 p-4 text-center border-l border-surface-container-high font-bold text-[11px] text-on-surface-variant">08:00</div>
+<div class="flex-1 p-4 text-center border-l border-surface-container-high font-bold text-[11px] text-on-surface-variant bg-primary/5">09:00</div>
+<div class="flex-1 p-4 text-center border-l border-surface-container-high font-bold text-[11px] text-on-surface-variant">10:00</div>
+<div class="flex-1 p-4 text-center border-l border-surface-container-high font-bold text-[11px] text-on-surface-variant">11:00</div>
+<div class="flex-1 p-4 text-center border-l border-surface-container-high font-bold text-[11px] text-on-surface-variant">12:00</div>
+</div>
+</div>
+<!-- Temperature Row -->
+<div class="flex group hover:bg-surface-container-low/30 transition-colors">
+<div class="w-48 flex-shrink-0 p-4 border-b border-surface-container-high bg-surface-container-low/50">
+<p class="text-sm font-bold text-on-surface">Temperature</p>
+<p class="text-[10px] text-on-surface-variant">(°F)</p>
+</div>
+<div class="flex flex-1 border-b border-surface-container-high">
+<div class="flex-1 border-l border-surface-container-high p-2 flex items-center justify-center">
+<input class="w-full h-10 text-center text-sm font-medium border-0 focus:ring-0 bg-transparent rounded hover:bg-white transition-all cursor-pointer" type="text" value="98.4"/>
+</div>
+<div class="flex-1 border-l border-surface-container-high p-2 flex items-center justify-center">
+<input class="w-full h-10 text-center text-sm font-medium border-0 focus:ring-0 bg-transparent rounded hover:bg-white transition-all cursor-pointer" placeholder="--" type="text"/>
+</div>
+<div class="flex-1 border-l border-surface-container-high p-2 flex items-center justify-center">
+<input class="w-full h-10 text-center text-sm font-medium border-0 focus:ring-0 bg-transparent rounded hover:bg-white transition-all cursor-pointer" type="text" value="98.6"/>
+</div>
+<div class="flex-1 border-l border-surface-container-high p-2 flex items-center justify-center bg-primary/5">
+<input class="w-full h-10 text-center text-sm font-bold text-primary border-0 focus:ring-0 bg-transparent rounded hover:bg-white transition-all cursor-pointer" type="text" value="98.5"/>
+</div>
+<div class="flex-1 border-l border-surface-container-high p-2 flex items-center justify-center">
+<input class="w-full h-10 text-center text-sm font-medium border-0 focus:ring-0 bg-transparent rounded hover:bg-white transition-all cursor-pointer" placeholder="--" type="text"/>
+</div>
+<div class="flex-1 border-l border-surface-container-high p-2 flex items-center justify-center">
+<input class="w-full h-10 text-center text-sm font-medium border-0 focus:ring-0 bg-transparent rounded hover:bg-white transition-all cursor-pointer" placeholder="--" type="text"/>
+</div>
+<div class="flex-1 border-l border-surface-container-high p-2 flex items-center justify-center">
+<input class="w-full h-10 text-center text-sm font-medium border-0 focus:ring-0 bg-transparent rounded hover:bg-white transition-all cursor-pointer" placeholder="--" type="text"/>
+</div>
+</div>
+</div>
+<!-- Pulse Row -->
+<div class="flex group hover:bg-surface-container-low/30 transition-colors">
+<div class="w-48 flex-shrink-0 p-4 border-b border-surface-container-high bg-surface-container-low/50">
+<p class="text-sm font-bold text-on-surface">Pulse</p>
+<p class="text-[10px] text-on-surface-variant">(BPM)</p>
+</div>
+<div class="flex flex-1 border-b border-surface-container-high">
+<div class="flex-1 border-l border-surface-container-high p-2 flex items-center justify-center">
+<input class="w-full h-10 text-center text-sm font-medium border-0 focus:ring-0 bg-transparent rounded hover:bg-white transition-all cursor-pointer" type="text" value="72"/>
+</div>
+<div class="flex-1 border-l border-surface-container-high p-2 flex items-center justify-center">
+<input class="w-full h-10 text-center text-sm font-medium border-0 focus:ring-0 bg-transparent rounded hover:bg-white transition-all cursor-pointer" placeholder="--" type="text"/>
+</div>
+<div class="flex-1 border-l border-surface-container-high p-2 flex items-center justify-center">
+<input class="w-full h-10 text-center text-sm font-medium border-0 focus:ring-0 bg-transparent rounded hover:bg-white transition-all cursor-pointer" type="text" value="75"/>
+</div>
+<div class="flex-1 border-l border-surface-container-high p-2 flex items-center justify-center bg-primary/5">
+<input class="w-full h-10 text-center text-sm font-bold text-primary border-0 focus:ring-0 bg-transparent rounded hover:bg-white transition-all cursor-pointer" type="text" value="74"/>
+</div>
+<div class="flex-1 border-l border-surface-container-high p-2 flex items-center justify-center">
+<input class="w-full h-10 text-center text-sm font-medium border-0 focus:ring-0 bg-transparent rounded hover:bg-white transition-all cursor-pointer" placeholder="--" type="text"/>
+</div>
+<div class="flex-1 border-l border-surface-container-high p-2 flex items-center justify-center">
+<input class="w-full h-10 text-center text-sm font-medium border-0 focus:ring-0 bg-transparent rounded hover:bg-white transition-all cursor-pointer" placeholder="--" type="text"/>
+</div>
+<div class="flex-1 border-l border-surface-container-high p-2 flex items-center justify-center">
+<input class="w-full h-10 text-center text-sm font-medium border-0 focus:ring-0 bg-transparent rounded hover:bg-white transition-all cursor-pointer" placeholder="--" type="text"/>
+</div>
+</div>
+</div>
+<!-- Blood Pressure Row -->
+<div class="flex group hover:bg-surface-container-low/30 transition-colors">
+<div class="w-48 flex-shrink-0 p-4 border-b border-surface-container-high bg-surface-container-low/50">
+<p class="text-sm font-bold text-on-surface">Blood Pressure</p>
+<p class="text-[10px] text-on-surface-variant">(SYS/DIA)</p>
+</div>
+<div class="flex flex-1 border-b border-surface-container-high">
+<div class="flex-1 border-l border-surface-container-high p-2 flex items-center justify-center">
+<input class="w-full h-10 text-center text-sm font-medium border-0 focus:ring-0 bg-transparent rounded hover:bg-white transition-all cursor-pointer" type="text" value="120/80"/>
+</div>
+<div class="flex-1 border-l border-surface-container-high p-2 flex items-center justify-center">
+<input class="w-full h-10 text-center text-sm font-medium border-0 focus:ring-0 bg-transparent rounded hover:bg-white transition-all cursor-pointer" placeholder="--" type="text"/>
+</div>
+<div class="flex-1 border-l border-surface-container-high p-2 flex items-center justify-center">
+<input class="w-full h-10 text-center text-sm font-medium border-0 focus:ring-0 bg-transparent rounded hover:bg-white transition-all cursor-pointer" type="text" value="118/82"/>
+</div>
+<div class="flex-1 border-l border-surface-container-high p-2 flex items-center justify-center bg-primary/5">
+<input class="w-full h-10 text-center text-sm font-bold text-primary border-0 focus:ring-0 bg-transparent rounded hover:bg-white transition-all cursor-pointer" type="text" value="122/78"/>
+</div>
+<div class="flex-1 border-l border-surface-container-high p-2 flex items-center justify-center">
+<input class="w-full h-10 text-center text-sm font-medium border-0 focus:ring-0 bg-transparent rounded hover:bg-white transition-all cursor-pointer" placeholder="--" type="text"/>
+</div>
+<div class="flex-1 border-l border-surface-container-high p-2 flex items-center justify-center">
+<input class="w-full h-10 text-center text-sm font-medium border-0 focus:ring-0 bg-transparent rounded hover:bg-white transition-all cursor-pointer" placeholder="--" type="text"/>
+</div>
+<div class="flex-1 border-l border-surface-container-high p-2 flex items-center justify-center">
+<input class="w-full h-10 text-center text-sm font-medium border-0 focus:ring-0 bg-transparent rounded hover:bg-white transition-all cursor-pointer" placeholder="--" type="text"/>
+</div>
+</div>
+</div>
+<!-- SpO2 Row -->
+<div class="flex group hover:bg-surface-container-low/30 transition-colors">
+<div class="w-48 flex-shrink-0 p-4 border-b border-surface-container-high bg-surface-container-low/50">
+<p class="text-sm font-bold text-on-surface">SpO2</p>
+<p class="text-[10px] text-on-surface-variant">(%)</p>
+</div>
+<div class="flex flex-1 border-b border-surface-container-high">
+<div class="flex-1 border-l border-surface-container-high p-2 flex items-center justify-center">
+<input class="w-full h-10 text-center text-sm font-medium border-0 focus:ring-0 bg-transparent rounded hover:bg-white transition-all cursor-pointer" type="text" value="98"/>
+</div>
+<div class="flex-1 border-l border-surface-container-high p-2 flex items-center justify-center">
+<input class="w-full h-10 text-center text-sm font-medium border-0 focus:ring-0 bg-transparent rounded hover:bg-white transition-all cursor-pointer" placeholder="--" type="text"/>
+</div>
+<div class="flex-1 border-l border-surface-container-high p-2 flex items-center justify-center">
+<input class="w-full h-10 text-center text-sm font-medium border-0 focus:ring-0 bg-transparent rounded hover:bg-white transition-all cursor-pointer" type="text" value="99"/>
+</div>
+<div class="flex-1 border-l border-surface-container-high p-2 flex items-center justify-center bg-primary/5">
+<input class="w-full h-10 text-center text-sm font-bold text-primary border-0 focus:ring-0 bg-transparent rounded hover:bg-white transition-all cursor-pointer" type="text" value="98"/>
+</div>
+<div class="flex-1 border-l border-surface-container-high p-2 flex items-center justify-center">
+<input class="w-full h-10 text-center text-sm font-medium border-0 focus:ring-0 bg-transparent rounded hover:bg-white transition-all cursor-pointer" placeholder="--" type="text"/>
+</div>
+<div class="flex-1 border-l border-surface-container-high p-2 flex items-center justify-center">
+<input class="w-full h-10 text-center text-sm font-medium border-0 focus:ring-0 bg-transparent rounded hover:bg-white transition-all cursor-pointer" placeholder="--" type="text"/>
+</div>
+<div class="flex-1 border-l border-surface-container-high p-2 flex items-center justify-center">
+<input class="w-full h-10 text-center text-sm font-medium border-0 focus:ring-0 bg-transparent rounded hover:bg-white transition-all cursor-pointer" placeholder="--" type="text"/>
+</div>
+</div>
+</div>
+<!-- Respiration Rate Row -->
+<div class="flex group hover:bg-surface-container-low/30 transition-colors">
+<div class="w-48 flex-shrink-0 p-4 border-b border-surface-container-high bg-surface-container-low/50">
+<p class="text-sm font-bold text-on-surface">Resp Rate</p>
+<p class="text-[10px] text-on-surface-variant">(RPM)</p>
+</div>
+<div class="flex flex-1 border-b border-surface-container-high">
+<div class="flex-1 border-l border-surface-container-high p-2 flex items-center justify-center">
+<input class="w-full h-10 text-center text-sm font-medium border-0 focus:ring-0 bg-transparent rounded hover:bg-white transition-all cursor-pointer" type="text" value="16"/>
+</div>
+<div class="flex-1 border-l border-surface-container-high p-2 flex items-center justify-center">
+<input class="w-full h-10 text-center text-sm font-medium border-0 focus:ring-0 bg-transparent rounded hover:bg-white transition-all cursor-pointer" placeholder="--" type="text"/>
+</div>
+<div class="flex-1 border-l border-surface-container-high p-2 flex items-center justify-center">
+<input class="w-full h-10 text-center text-sm font-medium border-0 focus:ring-0 bg-transparent rounded hover:bg-white transition-all cursor-pointer" type="text" value="18"/>
+</div>
+<div class="flex-1 border-l border-surface-container-high p-2 flex items-center justify-center bg-primary/5">
+<input class="w-full h-10 text-center text-sm font-bold text-primary border-0 focus:ring-0 bg-transparent rounded hover:bg-white transition-all cursor-pointer" type="text" value="16"/>
+</div>
+<div class="flex-1 border-l border-surface-container-high p-2 flex items-center justify-center">
+<input class="w-full h-10 text-center text-sm font-medium border-0 focus:ring-0 bg-transparent rounded hover:bg-white transition-all cursor-pointer" placeholder="--" type="text"/>
+</div>
+<div class="flex-1 border-l border-surface-container-high p-2 flex items-center justify-center">
+<input class="w-full h-10 text-center text-sm font-medium border-0 focus:ring-0 bg-transparent rounded hover:bg-white transition-all cursor-pointer" placeholder="--" type="text"/>
+</div>
+<div class="flex-1 border-l border-surface-container-high p-2 flex items-center justify-center">
+<input class="w-full h-10 text-center text-sm font-medium border-0 focus:ring-0 bg-transparent rounded hover:bg-white transition-all cursor-pointer" placeholder="--" type="text"/>
+</div>
+</div>
+</div>
+<!-- Blood Sugar Row -->
+<div class="flex group hover:bg-surface-container-low/30 transition-colors">
+<div class="w-48 flex-shrink-0 p-4 bg-surface-container-low/50">
+<p class="text-sm font-bold text-on-surface">Blood Sugar</p>
+<p class="text-[10px] text-on-surface-variant">(mg/dL)</p>
+</div>
+<div class="flex flex-1">
+<div class="flex-1 border-l border-surface-container-high p-2 flex items-center justify-center">
+<input class="w-full h-10 text-center text-sm font-medium border-0 focus:ring-0 bg-transparent rounded hover:bg-white transition-all cursor-pointer" type="text" value="105"/>
+</div>
+<div class="flex-1 border-l border-surface-container-high p-2 flex items-center justify-center">
+<input class="w-full h-10 text-center text-sm font-medium border-0 focus:ring-0 bg-transparent rounded hover:bg-white transition-all cursor-pointer" placeholder="--" type="text"/>
+</div>
+<div class="flex-1 border-l border-surface-container-high p-2 flex items-center justify-center">
+<input class="w-full h-10 text-center text-sm font-medium border-0 focus:ring-0 bg-transparent rounded hover:bg-white transition-all cursor-pointer" type="text" value="--"/>
+</div>
+<div class="flex-1 border-l border-surface-container-high p-2 flex items-center justify-center bg-primary/5">
+<input class="w-full h-10 text-center text-sm font-bold text-primary border-0 focus:ring-0 bg-transparent rounded hover:bg-white transition-all cursor-pointer" type="text" value="110"/>
+</div>
+<div class="flex-1 border-l border-surface-container-high p-2 flex items-center justify-center">
+<input class="w-full h-10 text-center text-sm font-medium border-0 focus:ring-0 bg-transparent rounded hover:bg-white transition-all cursor-pointer" placeholder="--" type="text"/>
+</div>
+<div class="flex-1 border-l border-surface-container-high p-2 flex items-center justify-center">
+<input class="w-full h-10 text-center text-sm font-medium border-0 focus:ring-0 bg-transparent rounded hover:bg-white transition-all cursor-pointer" placeholder="--" type="text"/>
+</div>
+<div class="flex-1 border-l border-surface-container-high p-2 flex items-center justify-center">
+<input class="w-full h-10 text-center text-sm font-medium border-0 focus:ring-0 bg-transparent rounded hover:bg-white transition-all cursor-pointer" placeholder="--" type="text"/>
+</div>
+</div>
+</div>
+</div>
+<!-- Summary Widgets Grid -->
+<div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-surface-container-low p-5 rounded-xl">
+<div class="flex items-center gap-2 mb-4 text-primary">
+<span class="material-symbols-outlined" data-icon="trending_up">trending_up</span>
+<h4 class="text-sm font-bold uppercase tracking-tight">Vital Trends</h4>
+</div>
+<div class="h-32 flex items-end gap-2 px-2">
+<div class="flex-1 bg-primary/20 rounded-t-sm h-[60%]"></div>
+<div class="flex-1 bg-primary/20 rounded-t-sm h-[45%]"></div>
+<div class="flex-1 bg-primary/20 rounded-t-sm h-[70%]"></div>
+<div class="flex-1 bg-primary/40 rounded-t-sm h-[85%]"></div>
+<div class="flex-1 bg-primary/20 rounded-t-sm h-[65%]"></div>
+<div class="flex-1 bg-primary/20 rounded-t-sm h-[50%]"></div>
+</div>
+<p class="text-[11px] text-center mt-3 text-on-surface-variant font-medium">Heart Rate Stability (Last 12 Hours)</p>
+</div>
+<div class="bg-surface-container-low p-5 rounded-xl">
+<div class="flex items-center gap-2 mb-4 text-secondary">
+<span class="material-symbols-outlined" data-icon="assignment_turned_in">assignment_turned_in</span>
+<h4 class="text-sm font-bold uppercase tracking-tight">Nurse Tasks</h4>
+</div>
+<div class="space-y-3">
+<div class="flex items-center gap-3">
+<div class="w-5 h-5 rounded border-2 border-secondary bg-secondary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-xs text-secondary font-bold" data-icon="check">check</span>
+</div>
+<span class="text-xs text-on-surface">Morning Dressing Change</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-5 h-5 rounded border-2 border-outline-variant"></div>
+<span class="text-xs text-on-surface">Physical Therapy Assist (14:00)</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-5 h-5 rounded border-2 border-outline-variant"></div>
+<span class="text-xs text-on-surface">Wound Care Inspection</span>
+</div>
+</div>
+</div>
+<div class="bg-primary-fixed p-5 rounded-xl text-on-primary-fixed">
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined" data-icon="clinical_notes">clinical_notes</span>
+<h4 class="text-sm font-bold uppercase tracking-tight">Active Protocol</h4>
+</div>
+<div class="bg-white/40 p-3 rounded-lg">
+<p class="text-xs font-bold mb-1">Standard Neuro Post-Stroke</p>
+<ul class="text-[11px] space-y-1 list-disc pl-4 opacity-80">
+<li>Neuro checks q4h</li>
+<li>Maintain BP &lt; 140/90</li>
+<li>Aspiration precautions</li>
+</ul>
+</div>
+<button class="mt-4 w-full py-2 bg-on-primary-fixed text-primary-fixed rounded font-bold text-xs">View Full Care Plan</button>
+</div>
+</div>
+</main>
+<!-- Mobile Floating Action Button (FAB) -->
+<button class="md:hidden fixed bottom-6 right-6 w-14 h-14 bg-primary text-on-primary rounded-full shadow-2xl flex items-center justify-center active:scale-90 transition-transform">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</button>
+<!-- Notification Banner -->
+<div class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface px-6 py-3 rounded-full shadow-2xl flex items-center gap-4 z-[100] border border-white/10 glass-nav">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary-fixed animate-pulse"></span>
+<p class="text-xs font-medium">Autosave enabled: All changes are synced locally</p>
+</div>
+<div class="w-px h-4 bg-white/20"></div>
+<button class="text-xs font-bold text-primary-fixed hover:text-white transition-colors">DISMISS</button>
+</div>
+</body></html>

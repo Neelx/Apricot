@@ -1,0 +1,22 @@
+--- rehab/lib/validators.ts
++++ rehab/lib/validators.ts
+@@ -5,7 +5,7 @@
+   .object({
+     userId: z.string().min(1),
+     observedAt: z.string().datetime(),
+-    temperatureC: z.number().min(25).max(45).optional(),
++    temperatureC: z.number().min(25).max(115).optional(),
+     heartRateBpm: z.number().int().min(20).max(240).optional(),
+     bpSystolicMmHg: z.number().int().min(50).max(260).optional(),
+     bpDiastolicMmHg: z.number().int().min(30).max(160).optional(),
+@@ -46,3 +46,15 @@
+   status: z.enum(["PENDING", "IN_PROGRESS", "DONE"]).default("PENDING"),
+   shareable: z.boolean().default(true),
+ });
++
++export const labReportCreateSchema = z.object({
++  userId: z.string().min(1),
++  observedAt: z.string().datetime(),
++  reportType: z.string().min(2).max(120),
++  details: z.string().min(2),
++});

@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container": "#eaeef2",
+                        "primary-fixed-dim": "#a5c8ff",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed": "#ffdad5",
+                        "surface-dim": "#d6dade",
+                        "secondary": "#006e1c",
+                        "on-surface-variant": "#414752",
+                        "tertiary": "#b91412",
+                        "outline-variant": "#c1c6d4",
+                        "primary-container": "#1976d2",
+                        "on-tertiary-container": "#fffdff",
+                        "secondary-container": "#91f78e",
+                        "surface-container-highest": "#dfe3e7",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed": "#002204",
+                        "secondary-fixed-dim": "#78dc77",
+                        "surface": "#f6fafe",
+                        "inverse-surface": "#2c3134",
+                        "primary": "#005dac",
+                        "on-secondary-container": "#00731e",
+                        "error-container": "#ffdad6",
+                        "tertiary-container": "#dd3228",
+                        "surface-bright": "#f6fafe",
+                        "outline": "#717783",
+                        "background": "#f6fafe",
+                        "inverse-on-surface": "#edf1f5",
+                        "on-tertiary": "#ffffff",
+                        "inverse-primary": "#a5c8ff",
+                        "on-primary-fixed-variant": "#004786",
+                        "on-surface": "#171c1f",
+                        "surface-variant": "#dfe3e7",
+                        "surface-container-high": "#e4e9ed",
+                        "primary-fixed": "#d4e3ff",
+                        "on-primary-container": "#fffdff",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed": "#94f990",
+                        "on-primary-fixed": "#001c3a",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed-variant": "#930005",
+                        "on-background": "#171c1f",
+                        "on-secondary-fixed-variant": "#005313",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed": "#410001",
+                        "on-primary": "#ffffff",
+                        "surface-container-low": "#f0f4f8",
+                        "tertiary-fixed-dim": "#ffb4a9",
+                        "surface-tint": "#005faf"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Public Sans"],
+                        "body": ["Public Sans"],
+                        "label": ["Public Sans"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Public Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .glass-header { backdrop-filter: blur(20px); }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md shadow-sm dark:shadow-none flex items-center justify-between px-6 h-16 w-full">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tighter text-blue-800 dark:text-blue-200">Ethereal Clinic</span>
+<nav class="hidden md:flex items-center gap-6 font-public-sans text-sm tracking-tight">
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-600 transition-colors cursor-pointer active:scale-95 duration-150" href="#">Dashboard</a>
+<a class="text-blue-700 dark:text-blue-400 font-semibold border-b-2 border-blue-600 transition-colors cursor-pointer active:scale-95 duration-150" href="#">Patients</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-600 transition-colors cursor-pointer active:scale-95 duration-150" href="#">Schedule</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-600 transition-colors cursor-pointer active:scale-95 duration-150" href="#">Reports</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-lg">search</span>
+<input class="bg-surface-container-low border-none rounded-full pl-10 pr-4 py-1.5 text-sm focus:ring-2 focus:ring-primary w-64 transition-all" placeholder="Search patients..." type="text"/>
+</div>
+<button class="p-2 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-full transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="bg-primary text-on-primary px-4 py-2 rounded-md text-sm font-medium hover:opacity-90 active:scale-95 duration-150 transition-all">New Assessment</button>
+<img alt="Clinician Profile" class="w-8 h-8 rounded-full border border-outline-variant/30" data-alt="professional headshot of a female doctor in a white lab coat with a warm friendly smile in a modern clinic setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4Wkh-q7z8DtUqQG2bKcWxGUNfULjvogq0IWEZxd1Z_9Xsvzq2wTYV5T-wJ70AsGyoEru5W21maNmj8xPXa9Uw9thCPVSSVSlqE9V3wJ1XAbuT9i8N5PBb4-sVPaojxILyITj6XWrvD05-Bdmnc8H8YTTgzhUogmx0xQOdrXC156z7xuriXk5n3nPTxjFLiu5UyEXnz2HGew5cyNPg0hcqDlTleoasNjFpUYLTXOR8KckIuwaaVYdaan9a0-08ziSDW61_rRRclyo"/>
+</div>
+</header>
+<!-- SideNavBar (Desktop Only) -->
+<aside class="hidden lg:flex h-screen w-64 fixed left-0 top-0 border-r border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 flex flex-col py-4 px-3 gap-2 pt-20">
+<div class="flex items-center gap-3 p-3 mb-6 bg-surface-container-lowest rounded-xl shadow-sm">
+<img alt="Patient Photo" class="w-12 h-12 rounded-full object-cover" data-alt="close up portrait of an elderly man with kind eyes and silver hair against a neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdaBqXqoDJtSzeRI9RKRmke07pERzXkhM-iIe2NlYaY7MY49qWJ2SHxKJbpd2n3FDafFaugYmhTLjiTlLnt66XcDtVEcWB2KPTnTgbTOIZAqCOrVIkPvB_sx6yLuFmMB2TNHyd8hsIqprGvlWqfHj1WkQV6A3vJEvpTC0MCG_w3mrUqY_7kG83CbrviVWo5uY9w33Im5t66RxhRHYbh8UlXiZTAyjZ-A0RlOSk8q-7xN5acb3OG9V-khDNL9k156csGb-YkJN4EEI"/>
+<div class="overflow-hidden">
+<h3 class="font-bold text-on-surface truncate">John Doe</h3>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-wider">ID: 98234-A | Room 402</p>
+</div>
+</div>
+<div class="flex-1 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-4 py-3 bg-white dark:bg-slate-900 text-blue-700 dark:text-blue-400 font-bold shadow-sm rounded-lg hover:translate-x-1 transition-transform cursor-pointer" href="#">
+<span class="material-symbols-outlined" data-icon="vital_signs">vital_signs</span>
+<span class="font-public-sans text-body-md">Vitals</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg hover:translate-x-1 transition-transform cursor-pointer" href="#">
+<span class="material-symbols-outlined" data-icon="restaurant">restaurant</span>
+<span class="font-public-sans text-body-md">Feeding</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg hover:translate-x-1 transition-transform cursor-pointer" href="#">
+<span class="material-symbols-outlined" data-icon="medication">medication</span>
+<span class="font-public-sans text-body-md">Medications</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg hover:translate-x-1 transition-transform cursor-pointer" href="#">
+<span class="material-symbols-outlined" data-icon="biotech">biotech</span>
+<span class="font-public-sans text-body-md">Labs</span>
+</a>
+</div>
+<div class="mt-auto flex flex-col gap-1 border-t border-slate-100 dark:border-slate-800 pt-4">
+<button class="w-full py-3 bg-tertiary/10 text-tertiary font-bold rounded-lg mb-4 hover:bg-tertiary/20 transition-colors">
+                Emergency Alert
+            </button>
+<a class="flex items-center gap-3 px-4 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="exit_to_app">exit_to_app</span>
+<span class="font-public-sans text-body-md">Discharge</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-public-sans text-body-md">Archive</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="pt-20 pb-24 lg:pl-72 lg:pr-8 px-4 min-h-screen">
+<!-- Header & Quick Entry FAB -->
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+<div>
+<nav class="flex items-center gap-2 text-on-surface-variant text-sm mb-2">
+<span>Patients</span>
+<span class="material-symbols-outlined text-xs">chevron_right</span>
+<span class="text-primary font-medium">John Doe</span>
+</nav>
+<h1 class="text-3xl font-bold tracking-tight text-on-surface">Vitals Monitoring</h1>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-4 py-2 bg-surface-container-low text-on-surface rounded-md hover:bg-surface-container transition-colors font-medium">
+<span class="material-symbols-outlined text-xl">history</span>
+<span>View History</span>
+</button>
+<button class="flex items-center gap-2 px-6 py-2 bg-primary text-on-primary rounded-md shadow-lg shadow-primary/20 hover:shadow-xl transition-all font-semibold active:scale-95">
+<span class="material-symbols-outlined text-xl">add</span>
+<span>New Entry</span>
+</button>
+</div>
+</div>
+<!-- Bento Grid Vitals Summary -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
+<!-- Temperature Card -->
+<div class="bg-surface-container-lowest p-5 rounded-xl flex flex-col gap-4 group transition-all">
+<div class="flex justify-between items-start">
+<div class="flex flex-col">
+<span class="text-on-surface-variant text-xs font-bold uppercase tracking-widest mb-1">Temperature</span>
+<div class="flex items-baseline gap-1">
+<span class="text-3xl font-bold text-on-surface">98.6</span>
+<span class="text-on-surface-variant font-medium">°F</span>
+</div>
+</div>
+<div class="p-2 bg-blue-50 dark:bg-blue-900/20 text-primary rounded-lg">
+<span class="material-symbols-outlined">device_thermostat</span>
+</div>
+</div>
+<div class="h-12 w-full flex items-end gap-1 px-1">
+<div class="flex-1 bg-primary/10 rounded-t-sm h-[60%] group-hover:h-[65%] transition-all"></div>
+<div class="flex-1 bg-primary/10 rounded-t-sm h-[65%]"></div>
+<div class="flex-1 bg-primary/20 rounded-t-sm h-[75%]"></div>
+<div class="flex-1 bg-primary/10 rounded-t-sm h-[68%]"></div>
+<div class="flex-1 bg-primary rounded-t-sm h-[70%]"></div>
+</div>
+<div class="flex justify-between items-center text-[10px] text-on-surface-variant font-bold uppercase tracking-tighter">
+<span>Last 24h Trend</span>
+<span class="text-secondary flex items-center gap-0.5">
+<span class="material-symbols-outlined text-xs">trending_down</span> Stable
+                    </span>
+</div>
+</div>
+<!-- Pulse / BP Duo -->
+<div class="bg-surface-container-lowest p-5 rounded-xl flex flex-col justify-between">
+<div class="flex justify-between mb-4">
+<div class="flex flex-col">
+<span class="text-on-surface-variant text-xs font-bold uppercase tracking-widest mb-1">Pulse Rate</span>
+<div class="flex items-baseline gap-1">
+<span class="text-3xl font-bold text-on-surface">72</span>
+<span class="text-on-surface-variant font-medium">BPM</span>
+</div>
+</div>
+<div class="p-2 bg-red-50 dark:bg-red-900/20 text-tertiary rounded-lg">
+<span class="material-symbols-outlined">favorite</span>
+</div>
+</div>
+<div class="border-t border-surface-container-low pt-4 flex justify-between">
+<div class="flex flex-col">
+<span class="text-on-surface-variant text-[10px] font-bold uppercase tracking-widest">Blood Pressure</span>
+<span class="text-xl font-bold text-on-surface">120/80</span>
+</div>
+<div class="text-right">
+<span class="block text-[10px] text-on-surface-variant font-bold uppercase tracking-widest">Respiration</span>
+<span class="text-xl font-bold text-on-surface">16 <span class="text-xs font-normal text-on-surface-variant">/min</span></span>
+</div>
+</div>
+</div>
+<!-- SpO2 & Glucose -->
+<div class="bg-surface-container-lowest p-5 rounded-xl flex flex-col gap-6 md:col-span-2 lg:col-span-1">
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<span class="text-on-surface-variant text-xs font-bold uppercase tracking-widest mb-1">Blood Oxygen</span>
+<div class="flex items-baseline gap-1">
+<span class="text-3xl font-bold text-on-surface">98</span>
+<span class="text-on-surface-variant font-medium">% SpO2</span>
+</div>
+</div>
+<svg class="w-12 h-12 -rotate-90">
+<circle class="stroke-surface-container fill-none" cx="24" cy="24" r="20" stroke-width="4"></circle>
+<circle class="stroke-primary fill-none" cx="24" cy="24" r="20" stroke-dasharray="125" stroke-dashoffset="25" stroke-width="4"></circle>
+</svg>
+</div>
+<div class="bg-surface-container-low p-3 rounded-lg flex items-center justify-between">
+<div>
+<span class="text-on-surface-variant text-[10px] font-bold uppercase tracking-widest block">Blood Glucose</span>
+<span class="text-lg font-bold text-on-surface">110 <span class="text-xs font-normal">mg/dL</span></span>
+</div>
+<span class="px-2 py-0.5 bg-secondary-fixed text-on-secondary-fixed text-[10px] font-bold rounded uppercase tracking-wide">Normal</span>
+</div>
+</div>
+</div>
+<!-- Vitals Flowsheet Table -->
+<section class="bg-surface-container-low rounded-2xl overflow-hidden mb-12">
+<div class="p-6 border-b border-surface-container flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div>
+<h2 class="text-xl font-bold text-on-surface">Clinical Flowsheet</h2>
+<p class="text-sm text-on-surface-variant">Daily observation logs for Oct 24, 2023</p>
+</div>
+<div class="flex gap-2 bg-surface-container-lowest p-1 rounded-lg">
+<button class="px-4 py-1.5 bg-primary text-on-primary rounded-md text-xs font-semibold shadow-sm">Hourly</button>
+<button class="px-4 py-1.5 text-on-surface-variant rounded-md text-xs font-semibold hover:bg-surface-container-low transition-colors">Daily</button>
+</div>
+</div>
+<div class="overflow-x-auto hide-scrollbar">
+<table class="w-full border-collapse text-left">
+<thead>
+<tr class="text-on-surface-variant text-[11px] font-bold uppercase tracking-widest bg-surface-container/50">
+<th class="px-6 py-4 sticky left-0 bg-surface-container-low z-10">Time</th>
+<th class="px-6 py-4">Temp (°F)</th>
+<th class="px-6 py-4">Pulse (BPM)</th>
+<th class="px-6 py-4">BP (mmHg)</th>
+<th class="px-6 py-4">SpO2 (%)</th>
+<th class="px-6 py-4">RR (/min)</th>
+<th class="px-6 py-4">Glucose</th>
+<th class="px-6 py-4">Clinician</th>
+</tr>
+</thead>
+<tbody class="text-sm divide-y divide-surface-container">
+<!-- Row 1: Active Focus -->
+<tr class="bg-surface-container-lowest hover:bg-white transition-colors group">
+<td class="px-6 py-5 font-bold text-primary sticky left-0 bg-white z-10 group-hover:bg-white transition-colors">09:00 AM</td>
+<td class="px-6 py-5">98.6</td>
+<td class="px-6 py-5">72</td>
+<td class="px-6 py-5">120/80</td>
+<td class="px-6 py-5">
+<span class="flex items-center gap-2">
+                                    98
+                                    <span class="w-2 h-2 rounded-full bg-secondary"></span>
+</span>
+</td>
+<td class="px-6 py-5">16</td>
+<td class="px-6 py-5">110</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-primary-fixed flex items-center justify-center text-[10px] font-bold">SJ</div>
+<span class="text-on-surface-variant text-xs">Sarah J.</span>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-white transition-colors">
+<td class="px-6 py-5 font-bold text-on-surface sticky left-0 bg-surface-container-low z-10">08:00 AM</td>
+<td class="px-6 py-5">98.4</td>
+<td class="px-6 py-5">74</td>
+<td class="px-6 py-5">118/78</td>
+<td class="px-6 py-5">
+<span class="flex items-center gap-2">99 <span class="w-2 h-2 rounded-full bg-secondary"></span></span>
+</td>
+<td class="px-6 py-5">17</td>
+<td class="px-6 py-5">115</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-primary-fixed flex items-center justify-center text-[10px] font-bold">SJ</div>
+<span class="text-on-surface-variant text-xs">Sarah J.</span>
+</div>
+</td>
+</tr>
+<!-- Row 3: Alert State -->
+<tr class="hover:bg-white transition-colors">
+<td class="px-6 py-5 font-bold text-on-surface sticky left-0 bg-surface-container-low z-10">07:00 AM</td>
+<td class="px-6 py-5 text-tertiary font-bold">100.2</td>
+<td class="px-6 py-5">82</td>
+<td class="px-6 py-5">124/84</td>
+<td class="px-6 py-5">
+<span class="flex items-center gap-2">96 <span class="w-2 h-2 rounded-full bg-secondary"></span></span>
+</td>
+<td class="px-6 py-5">18</td>
+<td class="px-6 py-5">—</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-surface-container-highest flex items-center justify-center text-[10px] font-bold">MK</div>
+<span class="text-on-surface-variant text-xs">Mark K.</span>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-white transition-colors">
+<td class="px-6 py-5 font-bold text-on-surface sticky left-0 bg-surface-container-low z-10">06:00 AM</td>
+<td class="px-6 py-5">98.8</td>
+<td class="px-6 py-5">68</td>
+<td class="px-6 py-5">115/75</td>
+<td class="px-6 py-5">
+<span class="flex items-center gap-2">98 <span class="w-2 h-2 rounded-full bg-secondary"></span></span>
+</td>
+<td class="px-6 py-5">16</td>
+<td class="px-6 py-5">—</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-surface-container-highest flex items-center justify-center text-[10px] font-bold">MK</div>
+<span class="text-on-surface-variant text-xs">Mark K.</span>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-4 bg-surface-container/30 flex justify-center">
+<button class="text-primary text-xs font-bold uppercase tracking-widest hover:underline">View All 24 Hourly Logs</button>
+</div>
+</section>
+<!-- Signature Timeline of Alerts/Notes -->
+<section class="max-w-3xl mx-auto mb-12">
+<h3 class="text-lg font-bold mb-6 text-on-surface">Recent Clinical Observations</h3>
+<div class="relative pl-8">
+<!-- Vertical Track -->
+<div class="absolute left-[3px] top-0 bottom-0 w-[2px] bg-surface-container-highest"></div>
+<!-- Timeline Item 1 -->
+<div class="relative mb-10">
+<div class="absolute -left-[33px] top-1 w-6 h-6 bg-tertiary flex items-center justify-center rounded-full border-4 border-surface shadow-sm">
+<span class="material-symbols-outlined text-[14px] text-white">priority_high</span>
+</div>
+<div class="bg-surface-container-low p-4 rounded-xl border-l-4 border-tertiary">
+<div class="flex justify-between items-start mb-2">
+<span class="text-[10px] font-bold uppercase tracking-widest text-tertiary">Critical Alert</span>
+<span class="text-[10px] text-on-surface-variant font-medium">Today, 07:08 AM</span>
+</div>
+<p class="text-sm font-medium text-on-surface">Temperature spike noted (100.2°F). Administered 650mg Acetaminophen per standing orders. Patient resting comfortably but slightly tachycardic.</p>
+<div class="mt-3 flex items-center gap-2">
+<span class="text-[10px] font-bold text-on-surface-variant uppercase">Mark K., RN</span>
+</div>
+</div>
+</div>
+<!-- Timeline Item 2 -->
+<div class="relative">
+<div class="absolute -left-[33px] top-1 w-6 h-6 bg-primary flex items-center justify-center rounded-full border-4 border-surface shadow-sm">
+<span class="material-symbols-outlined text-[14px] text-white">check</span>
+</div>
+<div class="bg-surface-container-low p-4 rounded-xl border-l-4 border-primary">
+<div class="flex justify-between items-start mb-2">
+<span class="text-[10px] font-bold uppercase tracking-widest text-primary">Routine Check</span>
+<span class="text-[10px] text-on-surface-variant font-medium">Today, 09:12 AM</span>
+</div>
+<p class="text-sm text-on-surface">Morning vitals stabilized. SpO2 consistent at 98% on room air. Patient cooperative and participating in physical therapy prep.</p>
+<div class="mt-3 flex items-center gap-2">
+<span class="text-[10px] font-bold text-on-surface-variant uppercase">Sarah J., RN</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-3 pb-safe bg-white/85 dark:bg-slate-900/85 backdrop-blur-xl z-50 rounded-t-2xl shadow-[0_-4px_12px_rgba(0,0,0,0.05)]">
+<a class="flex flex-col items-center justify-center bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-200 rounded-xl px-4 py-1 active:scale-95 duration-100" href="#">
+<span class="material-symbols-outlined" data-icon="vital_signs" style="font-variation-settings: 'FILL' 1;">vital_signs</span>
+<span class="font-public-sans text-[10px] font-medium uppercase tracking-widest">Vitals</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 active:scale-95 duration-100" href="#">
+<span class="material-symbols-outlined" data-icon="restaurant">restaurant</span>
+<span class="font-public-sans text-[10px] font-medium uppercase tracking-widest">Feeding</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 active:scale-95 duration-100" href="#">
+<span class="material-symbols-outlined" data-icon="medication">medication</span>
+<span class="font-public-sans text-[10px] font-medium uppercase tracking-widest">Meds</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 active:scale-95 duration-100" href="#">
+<span class="material-symbols-outlined" data-icon="biotech">biotech</span>
+<span class="font-public-sans text-[10px] font-medium uppercase tracking-widest">Labs</span>
+</a>
+</nav>
+</body></html>
