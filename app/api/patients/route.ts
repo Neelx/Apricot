@@ -3,7 +3,7 @@ import { getPatientScopeWhere } from "@/lib/access";
 import { requireUser, hasRole } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { z } from "zod";
-import { Role } from "@prisma/client";
+import { Prisma, Role } from "@prisma/client";
 
 export async function GET(request: NextRequest) {
   try {
@@ -74,9 +74,22 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Bad request", issues: parsed.error.issues }, { status: 400 });
     }
 
-      const patient = await db.patient.create({
+    const medicalRecordNo = parsed.data.medicalRecordNo.trim();
+    const existingPatient = await db.patient.findUnique({
+      where: { medicalRecordNo },
+      select: { id: true },
+    });
+
+    if (existingPatient) {
+      return NextResponse.json(
+        { error: `A patient with MRN ${medicalRecordNo} already exists.` },
+        { status: 409 },
+      );
+    }
+
+    const patient = await db.patient.create({
       data: {
-        medicalRecordNo: parsed.data.medicalRecordNo,
+        medicalRecordNo,
         fullName: parsed.data.fullName,
         dateOfBirth: new Date(parsed.data.dateOfBirth),
         bedNumber: parsed.data.bedNumber,
@@ -87,7 +100,7 @@ export async function POST(request: NextRequest) {
     });
 
     // Automatically create a Patient User Account for the portal
-    const cleanMRN = parsed.data.medicalRecordNo.trim().toLowerCase().replace(/\s+/g, '-');
+    const cleanMRN = medicalRecordNo.toLowerCase().replace(/\s+/g, '-');
     const generatedEmail = `${cleanMRN}@rehab.test`;
     await db.user.create({
       data: {
@@ -101,6 +114,16 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({ patient, portalEmail: generatedEmail });
   } catch (error) {
-    return NextResponse.json({ error: "Server error" }, { status: 500 });
+    if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
+      return NextResponse.json(
+        { error: "That MRN already exists. Please use a different medical record number." },
+        { status: 409 },
+      );
+    }
+
+    return NextResponse.json(
+      { error: error instanceof Error ? error.message : "Server error" },
+      { status: 500 },
+    );
   }
 }

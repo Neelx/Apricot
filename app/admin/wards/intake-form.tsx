@@ -21,14 +21,17 @@ export default function IntakeForm({ wards }: { wards: { id: string; name: strin
         body: JSON.stringify(data),
       });
 
-      if (!res.ok) throw new Error("Validation Error or DB Error");
+      if (!res.ok) {
+        const payload = await res.json().catch(() => null);
+        throw new Error(payload?.error || "Validation Error or DB Error");
+      }
 
       (e.target as HTMLFormElement).reset();
       alert("Patient Admissions successful!");
       router.refresh();
       router.push("/admin/patients");
-    } catch {
-      alert("Failed admission intake.");
+    } catch (error) {
+      alert(error instanceof Error ? error.message : "Failed admission intake.");
     } finally {
       setLoading(false);
     }
