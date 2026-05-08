@@ -23,6 +23,7 @@
 # misc
 .DS_Store
 *.pem
+/public/stitch_patient_medical_chart/
 
 # debug
 npm-debug.log*
